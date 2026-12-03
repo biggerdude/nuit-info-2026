@@ -75,6 +75,29 @@ Pour poser une question à la personne A : l'écrire **en bas de ce fichier**, s
 - Le site est en ligne, tu peux commencer les tests iPhone (tâche 4). Pour l'instant seuls l'en-tête, le menu, la bascule FR/EN et le hors ligne fonctionnent ; le contenu des sections arrive.
 - `textes.json` : `app_sous_titre` affiche « Mode hors-ligne actif » même quand on est en ligne → mettre plutôt un texte neutre, ex. « Désert du Namib · Mission Seul dans le Namib » (FR) / « Namib Desert · Alone in the Namib mission » (EN). La pastille verte/rouge indique déjà l'état du réseau.
 
+## Message de A (01h10) — le Bracelet Fennec est en ligne
+Recharge 2 fois https://biggerdude.github.io/nuit-info-2026/ (la 1re fois le service worker télécharge la nouvelle version).
+
+**À tester sur iPhone** (noter dans `rendus/bugs.md`) :
+- [ ] Les valeurs bougent toutes les secondes, l'heure de mission avance
+- [ ] Bouton **« Simuler un dépassement »** → bandeau rouge qui clignote, message « coup de chaleur » + « pouls critique », ligne ajoutée dans « Alertes actives »
+- [ ] Après ~20 s, les valeurs redescendent toutes seules ; **« Réinitialiser »** remet tout à zéro
+- [ ] Bascule **EN** : tout le bracelet passe en anglais (activité, statut, alertes, fiche de l'objet)
+- [ ] Mode avion : le bracelet continue de tourner
+- [ ] Les 2 cartes (température, pouls) tiennent dans la largeur de l'écran
+
+**À modifier dans le contenu :**
+1. `identite.json` → ajouter `"transmission_en": "Bluetooth Low Energy to the phone, no internet needed"` dans `objet` (la fiche affiche le français même en anglais).
+2. `textes.json` → `app_sous_titre` (voir message de 00h25).
+
+**À rédiger : `rendus/ctrl-alt-lab.md`** (lien jury : https://biggerdude.github.io/nuit-info-2026/#bracelet). Ce qui est réellement fait, à expliquer avec tes mots :
+- **Identité** : Bracelet Fennec, au poignet, mesure température corporelle + pouls, transmet en Bluetooth LE (fiche dépliable sous le bracelet).
+- **Simulation crédible** (pas de hasard pur) : horloge accélérée (1 s réelle = 2 min de mission) ; température de l'air selon l'heure (≈12 °C la nuit, ≈42 °C vers 15 h) ; programme de la journée (nuit/sieste = repos, matin et fin d'après-midi = marche, montées de dune = effort intense) ; la température corporelle dépend de l'heure (rythme naturel), de l'effort et de la chaleur, et évolue **lentement** (inertie du corps) ; le pouls dépend de l'effort et de la température corporelle et réagit **vite** ; petit bruit de capteur.
+- **Affichage en direct** : valeurs, barres colorées, courbes des 4 dernières heures avec lignes de seuil (orange = alerte, rouge = danger).
+- **Réaction au seuil** : seuils de `seuils.json` (38,5 / 40 °C ; 130 / 160 bpm), statut normal / attention / danger, messages de `alertes.json`, bandeau qui clignote, **vibration** (Android), journal des alertes.
+- **Bouton « Simuler un dépassement »** : coup de chaleur immédiat (40,4 °C, 165 bpm) pendant 20 s puis retour progressif.
+- Ajouter 1 ou 2 **captures d'écran** (normal + dépassement).
+
 ## Questions de B`, puis `git pull` → commit → push.
 
 ### Question de B (23h) : comment l'objet met à jour ses valeurs sans internet ? Bluetooth avec un Arduino ?
