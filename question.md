@@ -1,0 +1,1 @@
+comment l'objet peut actualisé les valeur si on est pas connecter avec internet? par bluetooth avec un arduino?
