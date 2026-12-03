@@ -21,7 +21,8 @@ function surChangementLangue(fonction) { ecouteursLangue.push(fonction); }
 
 /* ---------- 1. Charger un fichier JSON du dossier contenu ---------- */
 async function chargerJSON(nom) {
-    const reponse = await fetch(`./JSON/contenu/${nom}.json`);
+    // no-cache : toujours vérifier auprès du serveur qu'on a la dernière version
+    const reponse = await fetch(`./JSON/contenu/${nom}.json`, { cache: "no-cache" });
     if (!reponse.ok) throw new Error(`Impossible de charger ${nom}.json`);
     return reponse.json();
 }
@@ -70,6 +71,14 @@ window.addEventListener("offline", afficherReseau);
    On demande au navigateur d'installer sw.js, qui mettra les fichiers
    en cache pour pouvoir les resservir sans internet.                    */
 if ("serviceWorker" in navigator) {
+    // Quand une NOUVELLE version du service worker prend la main, on recharge la page
+    // une fois pour afficher la nouvelle version (sauf lors de la toute 1re visite).
+    const dejaControle = !!navigator.serviceWorker.controller;
+    let rechargee = false;
+    navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (dejaControle && !rechargee) { rechargee = true; location.reload(); }
+    });
+
     window.addEventListener("load", () => {
         navigator.serviceWorker.register("./sw.js")
             .then(() => console.log("Service worker installé ✔"))
@@ -92,7 +101,9 @@ async function demarrer() {
     etat.textes = contenu.textes || null;   // sans les textes, on affiche les clés
 
     appliquerLangue();
-    demarrerBracelet();                     // défini dans bracelet.js
+    // Défini dans bracelet.js ; on vérifie qu'il est bien chargé pour ne pas tout bloquer
+    if (typeof demarrerBracelet === "function") demarrerBracelet();
+    else console.error("bracelet.js n'est pas chargé");
 }
 
 // Les scripts sont chargés avec "defer" : le HTML est prêt quand on démarre

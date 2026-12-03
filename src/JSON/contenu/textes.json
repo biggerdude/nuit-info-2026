@@ -1,7 +1,7 @@
 {
   "fr": {
     "app_titre": "Assistant de l'explorateur",
-    "app_sous_titre": "Mode hors-ligne actif • Désert du Namib",
+    "app_sous_titre": "Désert du Namib · Mission « Seul dans le Namib »",
     "langue_label": "Langue",
     "nav_cockpit": "Cockpit",
     "nav_checklist": "Check-list & Tâches",
@@ -60,7 +60,7 @@
   },
   "en": {
     "app_titre": "Explorer's Assistant",
-    "app_sous_titre": "Offline mode active • Namib Desert",
+    "app_sous_titre": "Namib Desert · \"Alone in the Namib\" mission",
     "langue_label": "Language",
     "nav_cockpit": "Cockpit",
     "nav_checklist": "Checklist & Tasks",

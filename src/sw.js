@@ -7,7 +7,7 @@
    ============================================================ */
 
 // Changer ce numéro force les téléphones à refaire le cache
-const VERSION = "fennec-v2";
+const VERSION = "fennec-v3";
 
 // Les fichiers à ranger dès l'installation (l'appli complète)
 const FICHIERS = [
@@ -32,7 +32,9 @@ const FICHIERS = [
 // 1. INSTALLATION : on remplit le cache avec tous les fichiers
 self.addEventListener("install", (event) => {
     event.waitUntil(
-        caches.open(VERSION).then((cache) => cache.addAll(FICHIERS))
+        // cache: "reload" : on télécharge des copies fraîches, pas celles gardées par le navigateur
+        caches.open(VERSION).then((cache) =>
+            cache.addAll(FICHIERS.map((f) => new Request(f, { cache: "reload" }))))
     );
     self.skipWaiting();   // la nouvelle version prend la main tout de suite
 });
@@ -51,8 +53,11 @@ self.addEventListener("activate", (event) => {
 self.addEventListener("fetch", (event) => {
     if (event.request.method !== "GET") return;
 
+    // cache: "no-cache" → on redemande TOUJOURS au serveur si le fichier a changé.
+    // Sinon le navigateur garde ses copies 10 min (règle de GitHub Pages) et on se
+    // retrouve avec un mélange d'ancienne et de nouvelle version.
     event.respondWith(
-        fetch(event.request)
+        fetch(event.request, { cache: "no-cache" })
             .then((reponse) => {
                 // En ligne : on met à jour la copie dans le cache
                 if (reponse.ok) {   // on ne range pas les erreurs (404…)
