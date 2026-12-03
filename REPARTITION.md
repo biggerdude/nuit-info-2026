@@ -5,10 +5,10 @@ Deux personnes. Règle d'or : **on ne modifie pas les mêmes fichiers** → pas 
 | | Personne A (Claude Code) | Personne B (Claude / Gemini gratuits) |
 |---|---|---|
 | **Rôle** | Code et intégration | Contenu, tests iPhone, rendus |
-| **Dossier** | `app/`, `Dockerfile`, `.github/` | `contenu/`, `rendus/` |
+| **Dossier** | `src/`, `Dockerfile`, `.github/` | `contenu/`, `rendus/` |
 | **Téléphone de test** | Redmi Note (Android / Chrome) | iPhone 13 mini (iOS / Safari) |
 
-## Personne A — code (`app/`)
+## Personne A — code (`src/`)
 1. Base PWA hors ligne + mise en ligne GitHub Pages
 2. Capteurs simulés + tableau de bord en direct (Ctrl+Alt+Lab, cockpit)
 3. Check-lists et planification (lit `contenu/checklists.json`, `contenu/taches.json`)

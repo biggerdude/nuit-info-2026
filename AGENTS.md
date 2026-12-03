@@ -25,7 +25,7 @@ Application **web**, pensée pour **mobile**, utilisable **par quelqu'un d'épui
 
 ## Organisation des fichiers
 ```
-app/          code de l'application (personne A) — ne pas modifier si tu aides la personne B
+src/          code de l'application (personne A) — ne pas modifier si tu aides la personne B
 contenu/      données JSON (personne B) — lues par l'application
 rendus/       documents pour le jury (personne B)
 Dockerfile    image minimale (dRAMe)
