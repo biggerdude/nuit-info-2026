@@ -1,1 +1,62 @@
-{}
+{
+  "coup_de_chaleur": {
+    "niveau": "danger",
+    "fr": "Risque de coup de chaleur. Reste à l'ombre, bois 500 mL.",
+    "en": "Heat stroke risk. Stay in the shade, drink 500 mL."
+  },
+  "chaleur_elevee": {
+    "niveau": "attention",
+    "fr": "Chaleur élevée. Réduis l'effort et hydrate-toi.",
+    "en": "High heat. Reduce exertion and hydrate now."
+  },
+  "froid_nocturne": {
+    "niveau": "attention",
+    "fr": "Chute thermique nocturne. Enfile une couche chaude.",
+    "en": "Nighttime temperature drop. Put on a warm layer."
+  },
+  "deshydratation_critique": {
+    "niveau": "danger",
+    "fr": "Réserve d'eau critique (< 1 L). Rentre au campement.",
+    "en": "Critical water reserve (< 1 L). Return to camp now."
+  },
+  "eau_basse": {
+    "niveau": "attention",
+    "fr": "Niveau d'eau bas. Rationne et planifie le retour.",
+    "en": "Low water level. Ration intake and plan return."
+  },
+  "hygrometrie_basse": {
+    "niveau": "attention",
+    "fr": "Air très sec. Bois régulièrement et protège tes lèvres.",
+    "en": "Very dry air. Drink regularly and protect your lips."
+  },
+  "tachycardie_effort": {
+    "niveau": "danger",
+    "fr": "Pouls critique ! Stoppe l'effort et allonge-toi à l'ombre.",
+    "en": "Critical heart rate! Stop moving and lie in the shade."
+  },
+  "pouls_eleve": {
+    "niveau": "attention",
+    "fr": "Pouls élevé. Fais une pause de 10 min et respire.",
+    "en": "Elevated heart rate. Rest for 10 min and breathe."
+  },
+  "tempete_sable": {
+    "niveau": "danger",
+    "fr": "Vent violent / tempête. Mets le masque et abrite-toi.",
+    "en": "Severe wind / storm. Put on mask and take shelter."
+  },
+  "vent_fort": {
+    "niveau": "attention",
+    "fr": "Rafales fortes. Sécurise le matériel et le drone.",
+    "en": "Strong gusts. Secure loose gear and the drone."
+  },
+  "uv_extreme": {
+    "niveau": "attention",
+    "fr": "Indice UV extrême. Couvre peau, yeux et nuque.",
+    "en": "Extreme UV index. Cover skin, eyes, and neck."
+  },
+  "pause_famille": {
+    "niveau": "info",
+    "fr": "Moment calme : lance le quiz « pause en famille ».",
+    "en": "Quiet time: start the 'family break' survival quiz."
+  }
+}

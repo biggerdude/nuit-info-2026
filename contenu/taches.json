@@ -1,0 +1,86 @@
+[
+  {
+    "id": "bilan-sante-matin",
+    "fr": "Relever le pouls au repos et la température corporelle",
+    "en": "Record resting heart rate and body temperature",
+    "frequence": "quotidienne",
+    "heure": "06:30"
+  },
+  {
+    "id": "controle-eau-matin",
+    "fr": "Vérifier le niveau des réserves d'eau et préparer les gourdes",
+    "en": "Check water reserves and prepare hydration flasks",
+    "frequence": "quotidienne",
+    "heure": "07:00"
+  },
+  {
+    "id": "nettoyage-panneaux",
+    "fr": "Dépoussiérer les panneaux solaires et capteurs météo",
+    "en": "Dust off solar panels and weather sensors",
+    "frequence": "quotidienne",
+    "heure": "08:00"
+  },
+  {
+    "id": "sieste-thermique",
+    "fr": "Rester à l'ombre pendant le pic thermique (12h-16h)",
+    "en": "Stay in the shade during peak heat (12:00-16:00)",
+    "frequence": "quotidienne",
+    "heure": "12:00"
+  },
+  {
+    "id": "journal-soir",
+    "fr": "Noter la consommation d'eau et l'état physique du jour",
+    "en": "Log daily water intake and physical condition",
+    "frequence": "quotidienne",
+    "heure": "20:00"
+  },
+  {
+    "id": "check-drone-capteurs",
+    "fr": "Calibrer les capteurs et inspecter les hélices du drone",
+    "en": "Calibrate sensors and inspect drone propellers",
+    "frequence": "avant-sortie",
+    "heure": null
+  },
+  {
+    "id": "verifier-meteo-vent",
+    "fr": "Contrôler les tendances de vent et d'hygrométrie avant départ",
+    "en": "Check wind and humidity trends before departure",
+    "frequence": "avant-sortie",
+    "heure": null
+  },
+  {
+    "id": "maintenance-filtres",
+    "fr": "Nettoyer les filtres à sable de la station et des respirateurs",
+    "en": "Clean sand filters on the station and respirators",
+    "frequence": "hebdomadaire",
+    "heure": "09:00"
+  },
+  {
+    "id": "inventaire-vivres",
+    "fr": "Faire l'inventaire complet des rations et de la trousse médicale",
+    "en": "Complete full inventory of rations and medical kit",
+    "frequence": "hebdomadaire",
+    "heure": "18:00"
+  },
+  {
+    "id": "test-balise-secours",
+    "fr": "Tester la batterie et le signal de la balise de détresse",
+    "en": "Test emergency beacon battery and signal",
+    "frequence": "hebdomadaire",
+    "heure": "19:00"
+  },
+  {
+    "id": "pause-famille-hebdo",
+    "fr": "Lancer une session « pause en famille » et réviser les réflexes de survie",
+    "en": "Start a 'family break' session and review survival reflexes",
+    "frequence": "hebdomadaire",
+    "heure": "20:30"
+  },
+  {
+    "id": "etalonnage-initial",
+    "fr": "Effectuer l'étalonnage initial des capteurs à l'installation du camp",
+    "en": "Perform initial sensor calibration upon camp setup",
+    "frequence": "ponctuelle",
+    "heure": null
+  }
+]
