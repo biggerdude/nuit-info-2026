@@ -35,9 +35,9 @@
     "heure": "20:00"
   },
   {
-    "id": "check-drone-capteurs",
-    "fr": "Calibrer les capteurs et inspecter les hélices du drone",
-    "en": "Calibrate sensors and inspect drone propellers",
+    "id": "check-bracelet-capteurs",
+    "fr": "Vérifier la connexion BLE et la batterie du Bracelet Fennec",
+    "en": "Check BLE connection and Fennec Wristband battery",
     "frequence": "avant-sortie",
     "heure": null
   },

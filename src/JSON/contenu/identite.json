@@ -1,15 +1,21 @@
 {
-  "nom_appli": "Fennec",
-  "nom_objet": "drone",
-  "mesures": [
-    {
-      "grandeur": "Température corporelle",
-      "unite": "°C"
-    },
-    {
-      "grandeur": "Fréquence cardiaque",
-      "unite": "bpm"
-    }
-  ],
-  "pourquoi": "Surveiller en temps réel les signes de fatigue et prévenir les coups de chaleur lors d'un effort prolongé."
+  "app": {
+    "nom": "Fennec",
+    "slogan_fr": "Jamais seul dans le désert",
+    "slogan_en": "Never alone in the desert"
+  },
+  "objet": {
+    "nom": "Bracelet Fennec",
+    "description_fr": "Bracelet connecté porté par l'explorateur.",
+    "description_en": "Smart wristband worn by the explorer.",
+    "emplacement_fr": "Au poignet de l'explorateur",
+    "emplacement_en": "On the explorer's wrist",
+    "utilite_fr": "Surveiller en temps réel les signes de fatigue et prévenir les coups de chaleur lors d'un effort prolongé.",
+    "utilite_en": "Monitor fatigue signs in real time and prevent heat stroke during prolonged effort.",
+    "transmission": "Bluetooth Low Energy vers le téléphone, sans internet",
+    "mesures": [
+      { "id": "temperature_corporelle", "fr": "Température corporelle", "en": "Body temperature", "unite": "°C" },
+      { "id": "pouls", "fr": "Fréquence cardiaque", "en": "Heart rate", "unite": "bpm" }
+    ]
+  }
 }

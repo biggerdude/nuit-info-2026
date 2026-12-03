@@ -46,8 +46,8 @@
   },
   "vent_fort": {
     "niveau": "attention",
-    "fr": "Rafales fortes. Sécurise le matériel et le drone.",
-    "en": "Strong gusts. Secure loose gear and the drone."
+    "fr": "Rafales fortes. Sécurise le matériel au camp.",
+    "en": "Strong gusts. Secure loose gear at camp."
   },
   "uv_extreme": {
     "niveau": "attention",

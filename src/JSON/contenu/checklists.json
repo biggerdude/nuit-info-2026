@@ -23,7 +23,7 @@
       { "id": "trousse-secours", "fr": "Trousse de premiers secours compacte", "en": "Compact first-aid kit", "critique": true },
       { "id": "creme-solaire", "fr": "Protection solaire SPF 50+", "en": "SPF 50+ sunscreen", "critique": false },
       { "id": "ration-energie", "fr": "Rations salées et barres énergétiques", "en": "Salty snacks and energy bars", "critique": false },
-      { "id": "capteur-drone", "fr": "Vérifier batterie du drone / capteur mobile", "en": "Check drone / mobile sensor battery", "critique": true }
+      { "id": "capteur-bracelet", "fr": "Vérifier la batterie du Bracelet Fennec", "en": "Check Fennec Wristband battery", "critique": true }
     ]
   },
   {

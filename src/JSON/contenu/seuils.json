@@ -5,7 +5,7 @@
     "normal_max": 38,
     "alerte": 42,
     "danger": 48,
-    "source": "WHO / WMO Heat-Health Guidance (https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health)"
+    "source": "WHO Heat and health (risques liés aux fortes chaleurs ; seuils adaptés au désert du Namib) — https://www.who.int/news-room/fact-sheets/detail/climate-change-heat-and-health"
   },
   "temperature_corporelle": {
     "unite": "°C",
@@ -13,7 +13,7 @@
     "normal_max": 37.5,
     "alerte": 38.5,
     "danger": 40.0,
-    "source": "WHO Hyperthermia & Heatstroke Thresholds (https://www.who.int/health-topics/heatwaves)"
+    "source": "NHS Heat exhaustion and heatstroke (coup de chaleur ≥ 40 °C) — https://www.nhs.uk/conditions/heat-exhaustion-heatstroke/"
   },
   "hygrometrie": {
     "unite": "%",
@@ -21,7 +21,7 @@
     "normal_max": 60,
     "alerte": 15,
     "danger": 10,
-    "source": "ASHRAE & WMO Arid Climate Comfort / Dehydration Risk (https://www.who.int/publications/i/item/9789241549950)"
+    "source": "NIH / PMC — Effets de l'air sec et déshydratation des voies respiratoires — https://pmc.ncbi.nlm.nih.gov/articles/PMC10392678/"
   },
   "vent": {
     "unite": "km/h",
@@ -29,7 +29,7 @@
     "normal_max": 35,
     "alerte": 50,
     "danger": 70,
-    "source": "WMO Beaufort Wind Scale (https://community.wmo.int/en/activity-areas/marine/beaufort-scale)"
+    "source": "Met Office — Beaufort wind force scale (coup de vent / tempête) — https://weather.metoffice.gov.uk/guides/coast-and-sea/beaufort-scale"
   },
   "pouls": {
     "unite": "bpm",
@@ -37,7 +37,7 @@
     "normal_max": 100,
     "alerte": 130,
     "danger": 160,
-    "source": "American Heart Association Target & Max Heart Rates (https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates)"
+    "source": "American Heart Association Target & Max Heart Rates — https://www.heart.org/en/healthy-living/fitness/fitness-basics/target-heart-rates"
   },
   "eau": {
     "unite": "L",
@@ -45,7 +45,7 @@
     "normal_max": 6.0,
     "alerte": 2.0,
     "danger": 1.0,
-    "source": "WHO / National Academies Desert Hydration Guidelines (https://www.who.int/publications/i/item/9789241549950)"
+    "source": "NHS Water, drinks and hydration (besoins hydriques majorés en climat chaud) — https://www.nhs.uk/live-well/eat-well/food-guidelines-and-food-labels/water-drinks-nutrition/"
   },
   "uv": {
     "unite": "indice",
@@ -53,6 +53,6 @@
     "normal_max": 5,
     "alerte": 8,
     "danger": 11,
-    "source": "WHO Global Solar UV Index (https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index)"
+    "source": "WHO Global Solar UV Index — https://www.who.int/news-room/questions-and-answers/item/radiation-the-ultraviolet-(uv)-index"
   }
 }
