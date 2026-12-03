@@ -26,15 +26,15 @@ Application **web**, pensée pour **mobile**, utilisable **par quelqu'un d'épui
 ## Organisation des fichiers
 ```
 src/          code de l'application (personne A) — ne pas modifier si tu aides la personne B
-contenu/      données JSON (personne B) — lues par l'application
+src/JSON/contenu/  données JSON (personne B) — lues par l'application
 rendus/       documents pour le jury (personne B)
 Dockerfile    image minimale (dRAMe)
 ```
 Répartition détaillée : [REPARTITION.md](REPARTITION.md).
 
-## Formats des fichiers `contenu/` (JSON valide, UTF-8, pas de commentaires)
+## Formats des fichiers `src/JSON/contenu/` (JSON valide, UTF-8, pas de commentaires)
 
-`contenu/identite.json`
+`src/JSON/contenu/identite.json`
 ```json
 { "app": { "nom": "…", "slogan_fr": "…", "slogan_en": "…" },
   "objet": { "nom": "…", "description_fr": "…", "description_en": "…",
@@ -43,39 +43,39 @@ Répartition détaillée : [REPARTITION.md](REPARTITION.md).
              "mesures": ["temperature", "hygrometrie", "vent", "pouls"] } }
 ```
 
-`contenu/seuils.json` — une entrée par mesure
+`src/JSON/contenu/seuils.json` — une entrée par mesure
 ```json
 { "temperature": { "unite": "°C", "normal_min": 15, "normal_max": 40, "alerte": 45, "danger": 50,
                    "source": "URL ou référence" } }
 ```
 
-`contenu/checklists.json`
+`src/JSON/contenu/checklists.json`
 ```json
 [ { "id": "sortie-demi-journee", "titre_fr": "…", "titre_en": "…", "duree_heures": 4,
     "items": [ { "id": "eau", "fr": "Eau : 3 L", "en": "Water: 3 L", "critique": true } ] } ]
 ```
 
-`contenu/taches.json`
+`src/JSON/contenu/taches.json`
 ```json
 [ { "id": "bilan-sante", "fr": "…", "en": "…", "frequence": "quotidienne", "heure": "07:00" } ]
 ```
 (`frequence` ∈ `quotidienne`, `hebdomadaire`, `avant-sortie`, `ponctuelle`)
 
-`contenu/alertes.json`
+`src/JSON/contenu/alertes.json`
 ```json
 { "coup_de_chaleur": { "niveau": "danger", "fr": "Risque de coup de chaleur. Reste à l'ombre, bois 500 mL.",
                        "en": "Heat stroke risk. Stay in the shade, drink 500 mL." } }
 ```
 (`niveau` ∈ `info`, `attention`, `danger` ; messages ≤ 100 caractères, action concrète)
 
-`contenu/quiz.json`
+`src/JSON/contenu/quiz.json`
 ```json
 [ { "question_fr": "…", "question_en": "…",
     "choix_fr": ["…", "…", "…"], "choix_en": ["…", "…", "…"],
     "bonne": 0, "explication_fr": "…", "explication_en": "…" } ]
 ```
 
-`contenu/textes.json` — textes de l'interface
+`src/JSON/contenu/textes.json` — textes de l'interface
 ```json
 { "fr": { "titre_cockpit": "Cockpit", "…": "…" }, "en": { "titre_cockpit": "Cockpit", "…": "…" } }
 ```
