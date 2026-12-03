@@ -1,0 +1,56 @@
+[
+  {
+    "id": "sortie-courte",
+    "titre_fr": "Reconnaissance courte (autour du camp)",
+    "titre_en": "Short reconnaissance (around camp)",
+    "duree_heures": 2,
+    "items": [
+      { "id": "eau-courte", "fr": "Eau potable : 1,5 L minimum", "en": "Drinking water: 1.5 L minimum", "critique": true },
+      { "id": "chapeau-uv", "fr": "Chapeau à large bord et lunettes UV400", "en": "Wide-brim hat and UV400 sunglasses", "critique": true },
+      { "id": "radio-courte", "fr": "Balise / radio chargée à 100 %", "en": "Beacon / radio charged to 100%", "critique": true },
+      { "id": "boussole", "fr": "Boussole et carte papier du secteur", "en": "Compass and paper sector map", "critique": false },
+      { "id": "sifflet", "fr": "Sifflet de détresse et miroir de signalisation", "en": "Emergency whistle and signal mirror", "critique": false }
+    ]
+  },
+  {
+    "id": "sortie-demi-journee",
+    "titre_fr": "Sortie demi-journée dans les dunes",
+    "titre_en": "Half-day dune expedition",
+    "duree_heures": 4,
+    "items": [
+      { "id": "eau-demi", "fr": "Eau : 3 L + sels de réhydratation", "en": "Water: 3 L + oral rehydration salts", "critique": true },
+      { "id": "coupe-vent", "fr": "Cheich / foulard anti-sable et masque", "en": "Sand scarf / neck gaiter and goggles", "critique": true },
+      { "id": "trousse-secours", "fr": "Trousse de premiers secours compacte", "en": "Compact first-aid kit", "critique": true },
+      { "id": "creme-solaire", "fr": "Protection solaire SPF 50+", "en": "SPF 50+ sunscreen", "critique": false },
+      { "id": "ration-energie", "fr": "Rations salées et barres énergétiques", "en": "Salty snacks and energy bars", "critique": false },
+      { "id": "capteur-drone", "fr": "Vérifier batterie du drone / capteur mobile", "en": "Check drone / mobile sensor battery", "critique": true }
+    ]
+  },
+  {
+    "id": "sortie-journee",
+    "titre_fr": "Expédition journée complète",
+    "titre_en": "Full-day expedition",
+    "duree_heures": 10,
+    "items": [
+      { "id": "eau-journee", "fr": "Eau : 6 L répartis en deux contenants", "en": "Water: 6 L split across two containers", "critique": true },
+      { "id": "abri-urgence", "fr": "Couverture de survie / bâche d'ombrage", "en": "Emergency blanket / shade tarp", "critique": true },
+      { "id": "batterie-externe", "fr": "Batterie externe + câble solaire", "en": "Power bank + solar charging cable", "critique": true },
+      { "id": "vetement-nuit", "fr": "Couche chaude pour la chute thermique nocturne", "en": "Warm layer for nighttime temperature drop", "critique": true },
+      { "id": "lampe-frontale", "fr": "Lampe frontale avec piles de rechange", "en": "Headlamp with spare batteries", "critique": false },
+      { "id": "journal-route", "fr": "Consigner l'itinéraire et l'heure de retour prévue", "en": "Log route and expected return time", "critique": true }
+    ]
+  },
+  {
+    "id": "securisation-tempete",
+    "titre_fr": "Sécurisation avant tempête de sable",
+    "titre_en": "Sandstorm camp lockdown",
+    "duree_heures": 1,
+    "items": [
+      { "id": "haubans", "fr": "Vérifier et tendre tous les haubans de l'abri", "en": "Check and tighten all shelter guy lines", "critique": true },
+      { "id": "filtres-air", "fr": "Protéger les prises d'air et capteurs exposés", "en": "Cover air intakes and exposed sensors", "critique": true },
+      { "id": "reserve-eau-interne", "fr": "Rentrer au moins 10 L d'eau à l'intérieur", "en": "Bring at least 10 L of water inside", "critique": true },
+      { "id": "energie-secours", "fr": "Débrancher les panneaux solaires vulnérables", "en": "Disconnect vulnerable solar panels", "critique": false },
+      { "id": "masque-interieur", "fr": "Préparer masques anti-poussière et eau oculaire", "en": "Prepare dust masks and eye wash", "critique": true }
+    ]
+  }
+]
