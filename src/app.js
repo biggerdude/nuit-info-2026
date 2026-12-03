@@ -12,6 +12,13 @@ const etat = {
     textes: null,
 };
 
+// Tout le contenu JSON préparé par la personne B (seuils, alertes, identité…)
+const contenu = {};
+
+// Fonctions à rappeler quand la langue change (chaque module s'y inscrit)
+const ecouteursLangue = [];
+function surChangementLangue(fonction) { ecouteursLangue.push(fonction); }
+
 /* ---------- 1. Charger un fichier JSON du dossier contenu ---------- */
 async function chargerJSON(nom) {
     const reponse = await fetch(`./JSON/contenu/${nom}.json`);
@@ -34,6 +41,7 @@ function appliquerLangue() {
     // Le bouton affiche la langue vers laquelle on va basculer
     document.getElementById("bouton-langue").textContent = etat.langue === "fr" ? "EN" : "FR";
     afficherReseau();
+    ecouteursLangue.forEach((f) => f());
 }
 
 function changerLangue(nouvelle) {
@@ -74,12 +82,18 @@ async function demarrer() {
     document.getElementById("bouton-langue").addEventListener("click", () => {
         changerLangue(etat.langue === "fr" ? "en" : "fr");
     });
-    try {
-        etat.textes = await chargerJSON("textes");
-    } catch (err) {
-        console.error(err);   // sans les textes, on affiche les clés : l'appli reste utilisable
-    }
+    // On charge tous les fichiers en parallèle ; si l'un manque, l'appli continue sans lui
+    const noms = ["textes", "identite", "seuils", "alertes"];
+    const resultats = await Promise.allSettled(noms.map(chargerJSON));
+    resultats.forEach((r, i) => {
+        if (r.status === "fulfilled") contenu[noms[i]] = r.value;
+        else console.error(r.reason);
+    });
+    etat.textes = contenu.textes || null;   // sans les textes, on affiche les clés
+
     appliquerLangue();
+    demarrerBracelet();                     // défini dans bracelet.js
 }
 
-demarrer();
+// Les scripts sont chargés avec "defer" : le HTML est prêt quand on démarre
+document.addEventListener("DOMContentLoaded", demarrer);

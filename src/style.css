@@ -46,7 +46,7 @@ body {
     gap: 0.5rem;
 }
 
-.marque { display: flex; align-items: center; gap: 0.6rem; }
+.marque { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }  /* min-width:0 : peut rétrécir sur petit écran */
 .marque h1 { margin: 0; font-size: 1.4rem; color: var(--accent); }
 .sous-titre { margin: 0; font-size: 0.8rem; color: var(--texte-doux); }
 
@@ -115,6 +115,71 @@ footer {
     color: var(--texte-doux);
     padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
 }
+
+/* ---------- Bracelet Fennec ---------- */
+#bracelet h3 { margin: 0.2rem 0 0.8rem; }
+
+/* Le même attribut data-niveau colore le bandeau, les mesures et le journal */
+[data-niveau="normal"]    { --niveau: var(--ok); }
+[data-niveau="attention"] { --niveau: var(--attention); }
+[data-niveau="danger"]    { --niveau: var(--danger); }
+
+.statut {
+    border-left: 8px solid var(--niveau);
+    background: color-mix(in srgb, var(--niveau) 12%, var(--carte));
+    border-radius: var(--rayon);
+    padding: 0.7rem 1rem;
+    margin-bottom: 0.8rem;
+}
+.statut-titre { display: block; font-size: 1.2rem; color: var(--niveau); }
+.statut[data-niveau="danger"] { animation: clignote 1s ease-in-out infinite; }
+@keyframes clignote { 50% { background: color-mix(in srgb, var(--niveau) 30%, var(--carte)); } }
+
+.contexte {
+    display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem;
+    margin: 0 0 0.8rem; font-size: 0.9rem;
+}
+.contexte dt { color: var(--texte-doux); }
+.contexte dd { margin: 0; font-weight: bold; font-size: 1.1rem; }
+
+.mesures {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 0.8rem;
+}
+.mesure {
+    border: 2px solid var(--niveau);
+    border-radius: var(--rayon);
+    padding: 0.7rem 0.9rem;
+    display: flex; flex-direction: column; gap: 0.3rem;
+}
+.mesure .nom { color: var(--texte-doux); font-size: 0.9rem; }
+.mesure .valeur { font-size: 2.2rem; font-weight: 800; color: var(--niveau); line-height: 1.1; }
+.mesure .seuil { font-size: 0.75rem; color: var(--texte-doux); }
+.barre { height: 10px; background: var(--bord); border-radius: 5px; overflow: hidden; }
+.barre-remplie { height: 100%; width: 0; background: var(--niveau); transition: width 0.8s; }
+.courbe { width: 100%; height: 70px; }
+
+.boutons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0; }
+.bouton {
+    min-height: 48px; padding: 0 1.1rem;
+    font-size: 1rem; font-weight: bold;
+    border: 2px solid var(--accent); border-radius: var(--rayon);
+    background: var(--carte); color: var(--accent); cursor: pointer;
+}
+.bouton-danger { background: var(--danger); border-color: var(--danger); color: white; }
+
+.journal { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
+.journal li {
+    border-left: 4px solid var(--niveau);
+    padding: 0.3rem 0.6rem; margin-bottom: 0.3rem;
+}
+
+.identite { margin-top: 1rem; border-top: 1px solid var(--bord); padding-top: 0.6rem; }
+.identite summary { cursor: pointer; font-weight: bold; min-height: 32px; }
+.identite dt { font-weight: bold; margin-top: 0.4rem; }
+.identite dd { margin: 0; }
+.note { font-size: 0.8rem; color: var(--texte-doux); font-style: italic; }
 
 /* Accessibilité : contour bien visible pour la navigation au clavier */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

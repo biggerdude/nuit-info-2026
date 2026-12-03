@@ -41,7 +41,22 @@
     "quiz_score": "Score",
     "quiz_bonne_reponse": "Bonne réponse !",
     "quiz_mauvaise_reponse": "Réponse incorrecte",
-    "pied_sources": "Sources des seuils : OMS, OMM, AHA • Fonctionnement 100 % hors-ligne"
+    "pied_sources": "Sources des seuils : OMS, OMM, AHA • Fonctionnement 100 % hors-ligne",
+    "titre_bracelet": "Bracelet Fennec — en direct",
+    "label_heure_mission": "Heure mission",
+    "label_activite": "Activité",
+    "activite_repos": "Repos",
+    "activite_marche": "Marche",
+    "activite_effort": "Effort intense",
+    "seuil_alerte": "Alerte",
+    "seuil_danger": "Danger",
+    "btn_simuler_depassement": "Simuler un dépassement",
+    "label_fiche_objet": "fiche de l'objet",
+    "label_mesures": "Mesures",
+    "label_emplacement": "Emplacement",
+    "label_utilite": "Utilité",
+    "label_transmission": "Transmission",
+    "note_simulation": "Données simulées (jumeau numérique) : 1 seconde réelle = 2 minutes de mission."
   },
   "en": {
     "app_titre": "Explorer's Assistant",
@@ -85,6 +100,21 @@
     "quiz_score": "Score",
     "quiz_bonne_reponse": "Correct answer!",
     "quiz_mauvaise_reponse": "Incorrect answer",
-    "pied_sources": "Threshold sources: WHO, WMO, AHA • 100% offline-ready"
+    "pied_sources": "Threshold sources: WHO, WMO, AHA • 100% offline-ready",
+    "titre_bracelet": "Fennec Wristband — live",
+    "label_heure_mission": "Mission time",
+    "label_activite": "Activity",
+    "activite_repos": "Resting",
+    "activite_marche": "Walking",
+    "activite_effort": "Intense effort",
+    "seuil_alerte": "Alert",
+    "seuil_danger": "Danger",
+    "btn_simuler_depassement": "Simulate threshold breach",
+    "label_fiche_objet": "device sheet",
+    "label_mesures": "Measurements",
+    "label_emplacement": "Location",
+    "label_utilite": "Purpose",
+    "label_transmission": "Transmission",
+    "note_simulation": "Simulated data (digital twin): 1 real second = 2 mission minutes."
   }
 }

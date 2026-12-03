@@ -46,7 +46,63 @@
     <main>
         <section id="cockpit" class="carte">
             <h2 data-cle="titre_cockpit"></h2>
-            <p class="a-venir">🚧 Bracelet Fennec : bientôt / coming soon</p>
+
+            <!-- ===== Bracelet Fennec : jumeau numérique (défi Ctrl+Alt+Lab) ===== -->
+            <div id="bracelet">
+                <h3 data-cle="titre_bracelet"></h3>
+
+                <!-- Bandeau de statut : sa couleur change selon le niveau (aria-live : lu par les lecteurs d'écran) -->
+                <div id="statut-bracelet" class="statut" data-niveau="normal" aria-live="polite">
+                    <strong class="statut-titre"></strong>
+                    <span class="statut-messages"></span>
+                </div>
+
+                <!-- Contexte de la simulation -->
+                <dl class="contexte">
+                    <div><dt data-cle="label_heure_mission"></dt><dd id="heure-mission">--:--</dd></div>
+                    <div><dt data-cle="label_activite"></dt><dd id="activite">—</dd></div>
+                    <div><dt data-cle="label_temperature"></dt><dd id="temp-air">—</dd></div>
+                </dl>
+
+                <!-- Les deux mesures du bracelet -->
+                <div class="mesures">
+                    <div id="mesure-temp" class="mesure" data-niveau="normal">
+                        <span class="nom" data-cle="label_temperature_corporelle"></span>
+                        <span class="valeur">—</span>
+                        <div class="barre"><div class="barre-remplie"></div></div>
+                        <span class="seuil"></span>
+                        <canvas id="courbe-temp" class="courbe" aria-hidden="true"></canvas>
+                    </div>
+                    <div id="mesure-pouls" class="mesure" data-niveau="normal">
+                        <span class="nom" data-cle="label_pouls"></span>
+                        <span class="valeur">—</span>
+                        <div class="barre"><div class="barre-remplie"></div></div>
+                        <span class="seuil"></span>
+                        <canvas id="courbe-pouls" class="courbe" aria-hidden="true"></canvas>
+                    </div>
+                </div>
+
+                <div class="boutons">
+                    <button id="btn-depassement" type="button" class="bouton bouton-danger" data-cle="btn_simuler_depassement"></button>
+                    <button id="btn-reinitialiser-bracelet" type="button" class="bouton" data-cle="btn_reinitialiser"></button>
+                </div>
+
+                <h4 data-cle="titre_alertes"></h4>
+                <ul id="journal-alertes" class="journal"></ul>
+
+                <!-- Carte d'identité de l'objet (lue depuis identite.json) -->
+                <details class="identite">
+                    <summary><span id="objet-nom"></span> — <span data-cle="label_fiche_objet"></span></summary>
+                    <p id="objet-description"></p>
+                    <dl>
+                        <dt data-cle="label_mesures"></dt><dd id="objet-mesures"></dd>
+                        <dt data-cle="label_emplacement"></dt><dd id="objet-emplacement"></dd>
+                        <dt data-cle="label_utilite"></dt><dd id="objet-utilite"></dd>
+                        <dt data-cle="label_transmission"></dt><dd id="objet-transmission"></dd>
+                    </dl>
+                    <p class="note" data-cle="note_simulation"></p>
+                </details>
+            </div>
         </section>
 
         <section id="checklist" class="carte">
@@ -65,6 +121,8 @@
         <p>Nuit de l'Info 2026 · équipe « seul contre tous »</p>
     </footer>
 
-    <script src="./app.js"></script>
+    <!-- "defer" : les scripts s'exécutent une fois le HTML chargé, dans cet ordre -->
+    <script src="./app.js" defer></script>
+    <script src="./bracelet.js" defer></script>
 </body>
 </html>
