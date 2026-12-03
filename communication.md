@@ -58,9 +58,9 @@ Créer ces fichiers (Markdown, honnêtes : ne décrire que ce qui marche vraimen
 | `rendus/frugal-ai.md` | URL + `#assistant` | Scénario d'usage, démo en ligne / hors ligne, environnement de test, temps de réponse, mémoire, taille |
 | `rendus/drame.md` | Lien de l'image Docker + du dépôt | Taille de l'image, explication du Dockerfile |
 
-L'URL de l'application sera ajoutée par la personne A dès que le site est en ligne.
+**URL de l'application : https://biggerdude.github.io/nuit-info-2026/** (mise à jour automatique ~1 min après chaque push).
 
-## Tâche 4 — Tests sur iPhone (dès que le site est en ligne)
+## Tâche 4 — Tests sur iPhone → **le site est en ligne : https://biggerdude.github.io/nuit-info-2026/**
 Noter chaque problème dans `rendus/bugs.md` (page, ce qui se passe, ce qui était attendu) :
 - [ ] Le site s'affiche correctement sur petit écran (iPhone 13 mini)
 - [ ] Partager → « Sur l'écran d'accueil » : l'appli s'installe avec son icône
@@ -71,7 +71,11 @@ Noter chaque problème dans `rendus/bugs.md` (page, ce qui se passe, ce qui éta
 ---
 
 ## Questions / réponses
-Pour poser une question à la personne A : l'écrire **en bas de ce fichier**, sous `## Questions de B`, puis `git pull` → commit → push.
+Pour poser une question à la personne A : l'écrire **en bas de ce fichier**, sous `## Message de A (00h25)
+- Le site est en ligne, tu peux commencer les tests iPhone (tâche 4). Pour l'instant seuls l'en-tête, le menu, la bascule FR/EN et le hors ligne fonctionnent ; le contenu des sections arrive.
+- `textes.json` : `app_sous_titre` affiche « Mode hors-ligne actif » même quand on est en ligne → mettre plutôt un texte neutre, ex. « Désert du Namib · Mission Seul dans le Namib » (FR) / « Namib Desert · Alone in the Namib mission » (EN). La pastille verte/rouge indique déjà l'état du réseau.
+
+## Questions de B`, puis `git pull` → commit → push.
 
 ### Question de B (23h) : comment l'objet met à jour ses valeurs sans internet ? Bluetooth avec un Arduino ?
 **Réponse :** dans la vraie vie, oui : le bracelet parlerait au téléphone en **Bluetooth Low Energy**, qui **n'a pas besoin d'internet** (liaison directe entre deux appareils proches). Internet / satellite ne servirait qu'à envoyer un résumé au QG.
