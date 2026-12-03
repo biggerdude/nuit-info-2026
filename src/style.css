@@ -1,0 +1,120 @@
+/* ============================================================
+   Fennec — feuille de style
+   Les couleurs sont dans des VARIABLES (--nom) : pour le mode
+   sombre, il suffira de changer ces variables (défi Getlink).
+   ============================================================ */
+
+:root {
+    --fond: #fdf6ec;          /* sable clair */
+    --carte: #ffffff;
+    --texte: #2b2118;
+    --texte-doux: #6b5d50;
+    --accent: #e67e22;        /* orange fennec */
+    --ok: #2e7d32;
+    --attention: #e6a100;
+    --danger: #c62828;
+    --bord: #e8dccb;
+    --rayon: 14px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 18px;              /* gros texte : explorateur fatigué */
+    line-height: 1.5;
+    background: var(--fond);
+    color: var(--texte);
+}
+
+/* ---------- En-tête et menu (structure d'origine conservée) ---------- */
+.menu {
+    position: sticky;             /* reste visible en haut quand on défile */
+    top: 0;
+    z-index: 10;
+    background: var(--carte);
+    border-bottom: 3px solid var(--accent);
+    padding-top: env(safe-area-inset-top);   /* encoche de l'iPhone */
+}
+
+.entete {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.5rem 1rem;
+    gap: 0.5rem;
+}
+
+.marque { display: flex; align-items: center; gap: 0.6rem; }
+.marque h1 { margin: 0; font-size: 1.4rem; color: var(--accent); }
+.sous-titre { margin: 0; font-size: 0.8rem; color: var(--texte-doux); }
+
+.outils { display: flex; align-items: center; gap: 0.5rem; }
+
+#bouton-langue {
+    min-width: 48px; min-height: 48px;      /* zone de toucher assez grande */
+    border: 2px solid var(--accent);
+    border-radius: var(--rayon);
+    background: transparent;
+    color: var(--accent);
+    font-weight: bold;
+    font-size: 1rem;
+    cursor: pointer;
+}
+
+.pastille {
+    font-size: 0.8rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 999px;
+    color: white;
+    white-space: nowrap;
+}
+.pastille.en-ligne   { background: var(--ok); }
+.pastille.hors-ligne { background: var(--danger); }
+
+nav {
+    display: flex;
+    overflow-x: auto;              /* défile horizontalement sur petit écran */
+}
+nav div { flex: 1; }
+nav a {
+    display: block;
+    padding: 0.7rem 0.8rem;
+    text-align: center;
+    text-decoration: none;
+    color: var(--texte);
+    font-weight: 600;
+    font-size: 0.95rem;
+    white-space: nowrap;
+}
+nav a:hover, nav a:focus-visible { background: var(--fond); color: var(--accent); }
+
+/* ---------- Contenu ---------- */
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 1rem;
+}
+
+.carte {
+    background: var(--carte);
+    border: 1px solid var(--bord);
+    border-radius: var(--rayon);
+    padding: 1rem 1.2rem;
+    margin-bottom: 1rem;
+    scroll-margin-top: 130px;      /* l'ancre #cockpit ne se cache pas sous le menu */
+}
+.carte h2 { margin-top: 0; }
+
+.a-venir { color: var(--texte-doux); font-style: italic; }
+
+footer {
+    text-align: center;
+    font-size: 0.85rem;
+    color: var(--texte-doux);
+    padding: 1rem 1rem calc(1rem + env(safe-area-inset-bottom));
+}
+
+/* Accessibilité : contour bien visible pour la navigation au clavier */
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

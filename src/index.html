@@ -2,28 +2,69 @@
 <html lang="fr">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assistant de l'explorateur - Nuit de l'Info 2026</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Fennec - Assistant de l'explorateur</title>
+    <meta name="description" content="Fennec : assistant numérique hors ligne pour explorateur en conditions extrêmes.">
+
+    <!-- PWA : carte d'identité de l'appli (nom, icône, couleurs) -->
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#e67e22">
+    <link rel="icon" href="./img/icone.svg" type="image/svg+xml">
+    <!-- iPhone : Safari n'utilise pas toujours le manifest, on lui donne ses propres balises -->
+    <link rel="apple-touch-icon" href="./img/icone-192.png">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Fennec">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
     <link rel="stylesheet" href="./style.css">
 </head>
 <body>
 
     <header class="menu">
-        <nav>
-            <div><a href="#cockpit">Cockpit</a></div>
-            <div><a href="#checklist">Check-list</a></div>
-            <div><a href="#assistance">Télé-assistance</a></div>
-            <div><a href="#pied">Contact</a></div>
+        <div class="entete">
+            <div class="marque">
+                <img src="./img/icone.svg" alt="" width="40" height="40">
+                <div>
+                    <h1>Fennec</h1>
+                    <p class="sous-titre" data-cle="app_sous_titre"></p>
+                </div>
+            </div>
+            <div class="outils">
+                <!-- Pastille qui indique si on a internet ou non -->
+                <span id="reseau" class="pastille" role="status"></span>
+                <button id="bouton-langue" type="button" aria-label="Changer de langue / Change language">EN</button>
+            </div>
+        </div>
+        <nav aria-label="Navigation principale">
+            <div><a href="#cockpit" data-cle="nav_cockpit"></a></div>
+            <div><a href="#checklist" data-cle="nav_checklist"></a></div>
+            <div><a href="#assistance" data-cle="nav_assistance"></a></div>
+            <div><a href="#pied" data-cle="nav_pied"></a></div>
         </nav>
     </header>
 
     <main>
-        <section id="cockpit"></section>
-        <section id="checklist"></section>
-        <section id="assistance"></section>
+        <section id="cockpit" class="carte">
+            <h2 data-cle="titre_cockpit"></h2>
+            <p class="a-venir">🚧 Bracelet Fennec : bientôt / coming soon</p>
+        </section>
+
+        <section id="checklist" class="carte">
+            <h2 data-cle="titre_checklist"></h2>
+            <p class="a-venir">🚧 Bientôt / coming soon</p>
+        </section>
+
+        <section id="assistance" class="carte">
+            <h2 data-cle="titre_assistance"></h2>
+            <p class="a-venir">🚧 Bientôt / coming soon</p>
+        </section>
     </main>
 
-    <footer id="pied"></footer>
+    <footer id="pied">
+        <p data-cle="pied_sources"></p>
+        <p>Nuit de l'Info 2026 · équipe « seul contre tous »</p>
+    </footer>
 
+    <script src="./app.js"></script>
 </body>
 </html>
