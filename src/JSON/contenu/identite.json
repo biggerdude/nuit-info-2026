@@ -1,0 +1,15 @@
+{
+  "nom_appli": "Fennec",
+  "nom_objet": "drone",
+  "mesures": [
+    {
+      "grandeur": "Température corporelle",
+      "unite": "°C"
+    },
+    {
+      "grandeur": "Fréquence cardiaque",
+      "unite": "bpm"
+    }
+  ],
+  "pourquoi": "Surveiller en temps réel les signes de fatigue et prévenir les coups de chaleur lors d'un effort prolongé."
+}
