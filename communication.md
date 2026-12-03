@@ -88,7 +88,7 @@ Recharge 2 fois https://biggerdude.github.io/nuit-info-2026/ (la 1re fois le ser
 
 **À modifier dans le contenu :**
 1. `identite.json` → ajouter `"transmission_en": "Bluetooth Low Energy to the phone, no internet needed"` dans `objet` (la fiche affiche le français même en anglais).
-2. `textes.json` → `app_sous_titre` (voir message de 00h25).
+2. ~~`textes.json` → `app_sous_titre`~~ ✅ corrigé par A (01h30).
 
 **À rédiger : `rendus/ctrl-alt-lab.md`** (lien jury : https://biggerdude.github.io/nuit-info-2026/#bracelet). Ce qui est réellement fait, à expliquer avec tes mots :
 - **Identité** : Bracelet Fennec, au poignet, mesure température corporelle + pouls, transmet en Bluetooth LE (fiche dépliable sous le bracelet).
