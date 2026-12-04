@@ -1,0 +1,37 @@
+# Construit l'image Docker minimale, vérifie qu'elle sert le site, mesure sa taille
+# et la publie sur GitHub Container Registry (ghcr.io) — défi « Le dRAMe de la pénurie »
+name: Image Docker
+
+on:
+  push:
+    branches: [main]
+    paths: ["src/**", "Dockerfile", "docker/**", ".github/workflows/docker.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  image:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Construction
+        run: docker build -t ghcr.io/biggerdude/fennec:latest .
+      - name: Taille de l'image
+        run: |
+          docker image inspect ghcr.io/biggerdude/fennec:latest --format 'Taille : {{.Size}} octets' | tee -a "$GITHUB_STEP_SUMMARY"
+          docker history ghcr.io/biggerdude/fennec:latest | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Test (le conteneur sert bien le site)
+        run: |
+          docker run -d --name fennec -p 8080:8080 ghcr.io/biggerdude/fennec:latest
+          sleep 2
+          curl -fsS http://localhost:8080/ | grep -q "Fennec"
+          curl -fsSI http://localhost:8080/sw.js | grep -i "content-type"
+          curl -fsSI http://localhost:8080/JSON/contenu/textes.json | grep -i "content-type"
+          echo "✅ Le site est servi par le conteneur" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publication
+        run: |
+          echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u ${{ github.actor }} --password-stdin
+          docker push ghcr.io/biggerdude/fennec:latest
