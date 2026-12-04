@@ -114,6 +114,8 @@ async function demarrer() {
     // L'IA lit les mesures du bracelet : on la démarre en dernier
     if (typeof demarrerIA === "function") demarrerIA();
     else console.error("ia.js n'est pas chargé");
+    if (typeof demarrerDetective === "function") demarrerDetective();
+    else console.error("detective.js n'est pas chargé");
 }
 
 // Les scripts sont chargés avec "defer" : le HTML est prêt quand on démarre

@@ -254,6 +254,23 @@ progress { width: 100%; height: 14px; accent-color: var(--accent); }
 .reponse { font-size: 1.05rem; margin: 0.8rem 0 0.2rem; }
 .reponse:not(:empty) { border-left: 4px solid var(--accent); padding-left: 0.8rem; }
 
+/* ---------- Data Detective ---------- */
+.dd-resultat { font-size: 1.05rem; }
+.tableau-defile { overflow-x: auto; }       /* le tableau défile sur petit écran */
+.dd-table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+.dd-table th, .dd-table td { border-bottom: 1px solid var(--bord); padding: 0.35rem 0.4rem; text-align: left; vertical-align: top; }
+.dd-table th { color: var(--texte-doux); }
+.dd-anomalie { font-weight: bold; color: var(--danger); }
+.dd-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+.dd-bloc { border: 2px solid var(--niveau); border-radius: var(--rayon); padding: 0.6rem; display: flex; flex-direction: column; }
+.dd-bloc .nom { color: var(--texte-doux); font-size: 0.85rem; }
+.dd-pct { font-size: 2rem; font-weight: 800; color: var(--niveau); }
+.dd-bloc strong { color: var(--niveau); }
+.champ {
+    width: 100%; min-height: 48px; padding: 0 0.8rem; margin-top: 0.3rem; font-size: 1rem;
+    border: 2px solid var(--bord); border-radius: var(--rayon); background: var(--carte); color: var(--texte);
+}
+
 /* Texte lu par les lecteurs d'écran mais invisible à l'écran */
 .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 

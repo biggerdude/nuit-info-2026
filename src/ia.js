@@ -45,12 +45,17 @@ function qualiteDonnees(historique) {
 function calculerRisque(historique, entrees = null) {
     const debut = performance.now();
     const dernier = historique[historique.length - 1];
-    const valeurs = entrees || {
-        tempCorps: dernier.tempCorps,
-        pouls: dernier.pouls,
-        tempAir: dernier.tempAir,
-        tendance: +tendance(historique).toFixed(2),
-    };
+    let valeurs = entrees;
+    if (!valeurs) {
+        valeurs = {
+            tempCorps: dernier.tempCorps,
+            pouls: dernier.pouls,
+            tempAir: dernier.tempAir,
+            tendance: +tendance(historique).toFixed(2),
+        };
+        // Contrôle Data Detective (detective.js) : on vérifie les mesures AVANT de calculer
+        if (typeof controlerEntrees === "function") valeurs = controlerEntrees(valeurs, historique).valeurs;
+    }
 
     // Somme pondérée : chaque entrée est centrée et mise à l'échelle, puis multipliée par son poids
     let z = ia.modele.biais;

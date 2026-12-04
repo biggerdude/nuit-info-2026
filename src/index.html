@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-title" content="Fennec">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <link rel="stylesheet" href="./style.css?v=6">
+    <link rel="stylesheet" href="./style.css?v=7">
 </head>
 <body>
 
@@ -39,6 +39,7 @@
             <div><a href="#cockpit" data-cle="nav_cockpit"></a></div>
             <div><a href="#checklist" data-cle="nav_checklist"></a></div>
             <div><a href="#assistant" data-cle="nav_assistant"></a></div>
+            <div><a href="#detective" data-cle="nav_detective"></a></div>
             <div><a href="#assistance" data-cle="nav_assistance"></a></div>
             <div><a href="#pied" data-cle="nav_pied"></a></div>
         </nav>
@@ -158,6 +159,65 @@
             <p id="ia-mesures" class="note"></p>
         </section>
 
+        <!-- ===== Data Detective : peut-on faire confiance au risque affiché ? ===== -->
+        <section id="detective" class="carte">
+            <h2 data-cle="titre_detective"></h2>
+            <p data-cle="dd_intro"></p>
+
+            <!-- 1. Le résultat et ses sources -->
+            <button id="dd-analyser" type="button" class="bouton" data-cle="dd_btn_analyser"></button>
+            <p class="dd-resultat"><strong data-cle="dd_resultat_label"></strong> <span id="dd-resultat">—</span></p>
+            <div class="tableau-defile">
+                <table class="dd-table">
+                    <thead><tr>
+                        <th data-cle="dd_col_mesure"></th><th data-cle="dd_col_valeur"></th><th data-cle="dd_col_origine"></th>
+                        <th data-cle="dd_col_poids"></th><th data-cle="dd_col_contribution"></th>
+                    </tr></thead>
+                    <tbody id="dd-sources"></tbody>
+                </table>
+            </div>
+            <p id="dd-regle" class="note"></p>
+
+            <!-- 2. Rejouer une incohérence -->
+            <div id="dd-zone-cas" hidden>
+                <h3 data-cle="dd_titre_rejouer"></h3>
+                <div class="boutons">
+                    <button type="button" class="bouton" data-cas="manquante" data-cle="dd_btn_manquante"></button>
+                    <button type="button" class="bouton" data-cas="incoherente" data-cle="dd_btn_incoherente"></button>
+                    <button type="button" class="bouton" data-cas="doublon" data-cle="dd_btn_doublon"></button>
+                </div>
+
+                <div id="dd-comparaison" hidden>
+                    <h4 id="dd-cas-titre"></h4>
+                    <p id="dd-anomalie" class="dd-anomalie"></p>
+                    <div class="dd-compare">
+                        <div id="dd-sans" class="dd-bloc" data-niveau="normal">
+                            <span class="nom" data-cle="dd_sans_controle"></span>
+                            <span class="dd-pct">—</span><strong class="dd-niv"></strong>
+                        </div>
+                        <div id="dd-avec" class="dd-bloc" data-niveau="normal">
+                            <span class="nom" data-cle="dd_avec_controle"></span>
+                            <span class="dd-pct">—</span><strong class="dd-niv"></strong>
+                        </div>
+                    </div>
+                    <p id="dd-reference" class="petit"></p>
+
+                    <!-- 3. Décision de l'utilisateur, tracée -->
+                    <label for="dd-motif" data-cle="dd_motif_label"></label>
+                    <input id="dd-motif" type="text" class="champ" autocomplete="off" data-cle-placeholder="dd_motif_exemple">
+                    <div class="boutons">
+                        <button id="dd-accepter" type="button" class="bouton" data-cle="dd_btn_accepter"></button>
+                        <button id="dd-verifier" type="button" class="bouton" data-cle="dd_btn_verifier"></button>
+                    </div>
+                    <p id="dd-confirmation" class="petit" aria-live="polite"></p>
+                </div>
+            </div>
+
+            <h3 data-cle="dd_titre_journal"></h3>
+            <ul id="dd-journal" class="journal"></ul>
+            <button id="dd-effacer" type="button" class="bouton" data-cle="dd_btn_effacer"></button>
+        </section>
+
         <section id="assistance" class="carte">
             <h2 data-cle="titre_assistance"></h2>
             <p class="a-venir">🚧 Bientôt / coming soon</p>
@@ -172,9 +232,10 @@
     <!-- "defer" : les scripts s'exécutent une fois le HTML chargé, dans cet ordre -->
     <!-- ?v=3 : numéro de version, à augmenter quand on modifie un fichier, pour que
          le navigateur ne réutilise pas une vieille copie gardée en mémoire -->
-    <script src="./app.js?v=6" defer></script>
-    <script src="./bracelet.js?v=6" defer></script>
-    <script src="./checklist.js?v=6" defer></script>
-    <script src="./ia.js?v=6" defer></script>
+    <script src="./app.js?v=7" defer></script>
+    <script src="./bracelet.js?v=7" defer></script>
+    <script src="./checklist.js?v=7" defer></script>
+    <script src="./ia.js?v=7" defer></script>
+    <script src="./detective.js?v=7" defer></script>
 </body>
 </html>
