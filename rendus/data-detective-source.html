@@ -1,0 +1,19 @@
+<!doctype html><html lang="fr"><meta charset="utf-8"><title>Data Detective — Fennec</title>
+<style>
+body{font-family:Segoe UI,Arial,sans-serif;margin:24px;color:#2b2118;font-size:12px}
+h1{font-size:18px;color:#e67e22;margin:0 0 4px} p{margin:4px 0}
+.grille{display:flex;gap:14px;margin-top:12px} figure{margin:0;flex:1}
+figure img{width:100%;border:1px solid #ccc;border-radius:8px} figcaption{margin-top:6px;font-size:11px}
+b{color:#c62828}
+</style>
+<h1>Data Detective — Fennec (équipe « seul contre tous »)</h1>
+<p><strong>Résultat contrôlé :</strong> le « risque de coup de chaleur dans les 30 min » calculé par l'IA de Fennec à partir du Bracelet Fennec.</p>
+<p><strong>Où :</strong> https://webinfo.iutmontp.univ-montp2.fr/~eladarissia/fennec/#detective (secours : https://biggerdude.github.io/nuit-info-2026/#detective) — code : https://github.com/biggerdude/nuit-info-2026 (src/detective.js).</p>
+<p><strong>Rejouer le cas :</strong> 1) section Cockpit → « Simuler un dépassement » ; 2) menu « Vérifier » → « Analyser le risque actuel » ; 3) « Donnée manquante » ; 4) écrire un motif → « Accepter la correction » ou « Laisser l'anomalie à vérifier ».</p>
+<div class="grille">
+<figure><img src="captures/dd1.png"><figcaption><b>1. Le résultat et ses sources.</b> Le risque affiché est décomposé : chaque mesure avec sa valeur, son origine (capteur du bracelet et heure de mission, fenêtre de 30 min pour la tendance), son poids et sa contribution, plus la règle de calcul.</figcaption></figure>
+<figure><img src="captures/dd2.png"><figcaption><b>2. L'incohérence rejouée.</b> Pendant un coup de chaleur, la température n'arrive pas (perte Bluetooth). Sans contrôle, la valeur manquante vaut 0 → <b>0 % « Risque faible »</b> : fausse réassurance dangereuse. Avec le contrôle Fennec (dernière valeur valide, 40,4 °C) → <b>100 % « Risque élevé »</b>, identique au résultat réel.</figcaption></figure>
+<figure><img src="captures/dd3.png"><figcaption><b>3. La décision enregistrée.</b> L'utilisateur accepte la correction ou laisse l'anomalie à vérifier ; le motif est obligatoire. Date, cas, résultat avant/après, choix et motif sont gardés dans le journal (mémorisé dans le téléphone, consultable).</figcaption></figure>
+</div>
+<p style="margin-top:10px">Deux autres cas rejouables : valeur incohérente (44,8 °C, capteur chauffé au soleil : 100 % sans contrôle → valeur réelle avec contrôle) et doublon (battements comptés deux fois, pouls ×2 : fausse alerte sans contrôle → pouls divisé par 2 avec contrôle). Le même contrôle est appliqué en continu au risque affiché en direct.</p>
+</html>
