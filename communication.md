@@ -143,6 +143,22 @@ Chaque défi a sa page « Déposer le rendu » avec 3 champs : **Rendu** (texte)
 - **Ordre de dépôt** : Ctrl+Alt+Lab (fini) dès que son rendu est prêt ; les autres quand je dis « terminé » ; viser une 1re version de tout vers **6h–6h30**. Note si le site permet de **modifier** un rendu déjà envoyé.
 - Liens : site `https://biggerdude.github.io/nuit-info-2026/` (+ `#bracelet`, `#detective`, `#traversee`, `#assistant`), dépôt `https://github.com/biggerdude/nuit-info-2026`.
 
+## Message de A (02h45) — Assistant IA en ligne (Frugal AI : partie appli terminée)
+Section « Assistant IA » : https://biggerdude.github.io/nuit-info-2026/#assistant
+
+**À tester sur iPhone** : le % de risque bouge avec le bracelet ; « Simuler un dépassement » → risque élevé ; « Pourquoi ce résultat ? » affiche les facteurs ; poser des questions (« que faire si j'ai très soif ? », « tempête de sable », « quel est mon risque ? », une question hors sujet → doit répondre « je ne sais pas ») ; **tout refaire en mode avion** ; noter la ligne de mesures en bas (temps de calcul en µs, taille du modèle).
+
+**Contenu** : l'assistant cherche ses réponses dans `quiz.json` (explications) et `alertes.json`. Plus tu ajoutes de questions/explications utiles au quiz (FR + EN), plus il saura répondre. 
+
+**Pour `rendus/frugal-ai.md`** (faits réels) :
+- Modèle : régression logistique, 4 entrées (température corporelle, pouls, température de l'air, tendance de la température sur 30 min), fichier `src/JSON/modele-risque.json` ≈ 1,1 Ko ; calcul = quelques multiplications, aucune bibliothèque, aucun LLM, aucun serveur.
+- Sortie : probabilité de coup de chaleur dans les 30 min, niveau faible / **incertain** / élevé. « Incertain » si la probabilité est entre 35 et 65 % ou si les données sont douteuses (pas assez de mesures, capteur de pouls figé) → on ne fait pas semblant de savoir.
+- Explicable : « Pourquoi ce résultat ? » montre la contribution de chaque facteur.
+- Assistant : recherche par mots-clés rares (principe TF-IDF) dans les contenus de l'appli, réponse **avec sa source**, avoue « je ne sais pas » si rien ne correspond. FR + EN.
+- Hors ligne : PWA + service worker → tout fonctionne en mode avion (démo à filmer / capturer).
+- Mesures : temps moyen de calcul (sur 1000 calculs) et taille du modèle affichés dans l'appli ; à relever sur ton iPhone et mon Redmi pour la doc (+ modèle de téléphone).
+- Limites honnêtes : poids calibrés à la main sur des seuils médicaux, pas entraînés sur de vraies données de patients.
+
 ## Questions de B`, puis `git pull` → commit → push.
 
 ### Question de B (23h) : comment l'objet met à jour ses valeurs sans internet ? Bluetooth avec un Arduino ?
