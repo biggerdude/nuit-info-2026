@@ -9,5 +9,6 @@ Projet de l'équipe **« seul contre tous »** pour la Nuit de l'Info 2026 (3 �
 
 👉 Détail des choix et des règles à respecter : [CHOIX-ET-REGLES.md](CHOIX-ET-REGLES.md)
 
+👉 Comment marche l'IA : [COMMENT-MARCHE-L-IA.md](COMMENT-MARCHE-L-IA.md)
 👉 Qui fait quoi : [REPARTITION.md](REPARTITION.md)
 👉 Vous êtes une IA ? Lisez [AGENTS.md](AGENTS.md)
