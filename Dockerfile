@@ -17,11 +17,11 @@ RUN gcc -Os -static -s -fno-asynchronous-unwind-tables -ffunction-sections -fdat
 
 # ---------- Étape 2 : minification du site ----------
 FROM node:20-alpine AS minification
-RUN npm install -g esbuild@0.24.0 >/dev/null 2>&1
-ENV NODE_PATH=/usr/local/lib/node_modules
+WORKDIR /outil
+RUN npm init -y >/dev/null && npm install esbuild@0.24.0 >/dev/null 2>&1
 COPY src/ /src/
-COPY docker/minifier.mjs /minifier.mjs
-RUN node /minifier.mjs && du -sb /src /site
+COPY docker/minifier.mjs /outil/minifier.mjs
+RUN node /outil/minifier.mjs && du -sb /src /site
 
 # ---------- Étape 3 : image finale ----------
 FROM scratch
