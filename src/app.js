@@ -58,14 +58,17 @@ function changerLangue(nouvelle) {
 /* ---------- 3. En ligne / hors ligne ----------
    navigator.onLine dit si le téléphone a du réseau.
    Les événements "online"/"offline" préviennent quand ça change.        */
+// En ligne = le téléphone a du réseau ET on n'est pas dans le tunnel (coupure simulée, traversee.js)
+function enLigne() { return navigator.onLine && !etat.coupureSimulee; }
+
 function afficherReseau() {
     const pastille = document.getElementById("reseau");
-    const enLigne = navigator.onLine;
-    pastille.className = "pastille " + (enLigne ? "en-ligne" : "hors-ligne");
+    const connecte = enLigne();
+    pastille.className = "pastille " + (connecte ? "en-ligne" : "hors-ligne");
     if (etat.langue === "fr") {
-        pastille.textContent = enLigne ? "● En ligne" : "● Hors ligne";
+        pastille.textContent = connecte ? "● En ligne" : "● Hors ligne";
     } else {
-        pastille.textContent = enLigne ? "● Online" : "● Offline";
+        pastille.textContent = connecte ? "● Online" : "● Offline";
     }
 }
 window.addEventListener("online", afficherReseau);
@@ -118,6 +121,8 @@ async function demarrer() {
     else console.error("detective.js n'est pas chargé");
     if (typeof demarrerTeleassistance === "function") demarrerTeleassistance();
     else console.error("teleassistance.js n'est pas chargé");
+    if (typeof demarrerTraversee === "function") demarrerTraversee();
+    else console.error("traversee.js n'est pas chargé");
 }
 
 // Les scripts sont chargés avec "defer" : le HTML est prêt quand on démarre

@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-title" content="Fennec">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <link rel="stylesheet" href="./style.css?v=8">
+    <link rel="stylesheet" href="./style.css?v=9">
 </head>
 <body>
 
@@ -32,6 +32,7 @@
             <div class="outils">
                 <!-- Pastille qui indique si on a internet ou non -->
                 <span id="reseau" class="pastille" role="status"></span>
+                <button id="bouton-sombre" type="button" class="bouton-entete" aria-label="Mode sombre / Dark mode" aria-pressed="false">🌙</button>
                 <button id="bouton-langue" type="button" aria-label="Changer de langue / Change language">EN</button>
             </div>
         </div>
@@ -41,6 +42,7 @@
             <div><a href="#assistant" data-cle="nav_assistant"></a></div>
             <div><a href="#detective" data-cle="nav_detective"></a></div>
             <div><a href="#assistance" data-cle="nav_assistance"></a></div>
+            <div><a href="#traversee" data-cle="nav_traversee"></a></div>
             <div><a href="#pied" data-cle="nav_pied"></a></div>
         </nav>
     </header>
@@ -219,6 +221,48 @@
         </section>
 
         <!-- ===== Télé-assistance vie (volet 3 du sujet) ===== -->
+        <!-- ===== Mode « Traversée sous la Manche » (défi Getlink) ===== -->
+        <section id="traversee" class="carte">
+            <h2 data-cle="titre_traversee"></h2>
+            <p data-cle="tr_intro"></p>
+
+            <!-- Barre de progression du trajet avec le train -->
+            <div class="tr-trajet" aria-hidden="true">
+                <span>🇫🇷</span>
+                <div class="tr-rail"><div id="tr-barre" class="tr-barre"></div><span id="tr-train" class="tr-train">🚆</span></div>
+                <span>🇬🇧</span>
+            </div>
+            <p id="tr-temps" class="petit"></p>
+            <button id="tr-embarquer" type="button" class="bouton bouton-ok" aria-pressed="false"></button>
+
+            <!-- Message clair à chaque changement d'état -->
+            <p id="tr-message" class="tr-message" role="status" aria-live="assertive" hidden></p>
+
+            <h3 data-cle="tr_titre_manuel"></h3>
+            <div class="boutons">
+                <button type="button" class="bouton" data-evenement="remous" data-cle="tr_btn_remous"></button>
+                <button type="button" class="bouton" data-evenement="tunnel" data-cle="tr_btn_tunnel"></button>
+                <button type="button" class="bouton" data-evenement="sortie_tunnel" data-cle="tr_btn_sortie"></button>
+                <button type="button" class="bouton" data-evenement="controle" data-cle="tr_btn_controle"></button>
+                <button type="button" class="bouton" data-evenement="france" data-cle="tr_btn_france"></button>
+                <button type="button" class="bouton" data-evenement="famille" data-cle="tr_btn_famille"></button>
+            </div>
+
+            <!-- Quiz familial hors ligne -->
+            <div id="tr-quiz" class="tr-quiz" hidden>
+                <h3 data-cle="titre_quiz"></h3>
+                <p class="petit" data-cle="quiz_intro"></p>
+                <p id="tr-score" class="petit"></p>
+                <p id="tr-question" class="tr-question"></p>
+                <div id="tr-choix" class="tr-choix"></div>
+                <p id="tr-retour" class="reponse" aria-live="polite"></p>
+                <button id="tr-suivant" type="button" class="bouton" data-cle="btn_question_suivante" hidden></button>
+            </div>
+
+            <h3 data-cle="tr_titre_journal"></h3>
+            <ul id="tr-journal" class="journal"></ul>
+        </section>
+
         <section id="assistance" class="carte">
             <h2 data-cle="titre_assistance"></h2>
             <p data-cle="ta_intro"></p>
@@ -268,11 +312,12 @@
     <!-- "defer" : les scripts s'exécutent une fois le HTML chargé, dans cet ordre -->
     <!-- ?v=3 : numéro de version, à augmenter quand on modifie un fichier, pour que
          le navigateur ne réutilise pas une vieille copie gardée en mémoire -->
-    <script src="./app.js?v=8" defer></script>
-    <script src="./bracelet.js?v=8" defer></script>
-    <script src="./checklist.js?v=8" defer></script>
-    <script src="./ia.js?v=8" defer></script>
-    <script src="./detective.js?v=8" defer></script>
-    <script src="./teleassistance.js?v=8" defer></script>
+    <script src="./app.js?v=9" defer></script>
+    <script src="./bracelet.js?v=9" defer></script>
+    <script src="./checklist.js?v=9" defer></script>
+    <script src="./ia.js?v=9" defer></script>
+    <script src="./detective.js?v=9" defer></script>
+    <script src="./teleassistance.js?v=9" defer></script>
+    <script src="./traversee.js?v=9" defer></script>
 </body>
 </html>

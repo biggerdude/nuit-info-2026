@@ -208,7 +208,7 @@ function envoyerRapport(type) {
 
 // "Envoi" au QG simulé : en ligne → transmis ; hors ligne → reste en attente
 function viderFileAttente() {
-    if (navigator.onLine) tele.fileAttente.forEach((r) => { r.statut = "transmis"; });
+    if (enLigne()) tele.fileAttente.forEach((r) => { r.statut = "transmis"; });
     memoire.ecrire("rapports_qg", tele.fileAttente);
     afficherRapports();
 }
@@ -226,7 +226,7 @@ function texteRapport(r) {
 
 function afficherRapports() {
     const enAttente = tele.fileAttente.filter((r) => r.statut === "attente").length;
-    document.getElementById("ta-file-etat").textContent = navigator.onLine
+    document.getElementById("ta-file-etat").textContent = enLigne()
         ? t("ta_reseau_ok")
         : `${t("ta_reseau_absent")} ${enAttente} ${t("ta_en_attente")}`;
     const ul = document.getElementById("ta-rapports");

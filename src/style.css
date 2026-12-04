@@ -17,6 +17,16 @@
     --rayon: 14px;
 }
 
+/* Mode sombre : on change seulement les variables (tunnel du défi Getlink, ou bouton 🌙) */
+html.sombre {
+    --fond: #14110e;
+    --carte: #221d18;
+    --texte: #f3ebe2;
+    --texte-doux: #b8a99a;
+    --bord: #3d342b;
+    color-scheme: dark;
+}
+
 * { box-sizing: border-box; }
 
 body {
@@ -289,6 +299,36 @@ progress { width: 100%; height: 14px; accent-color: var(--accent); }
 .ta-ca-va { border: 4px solid var(--danger); border-radius: var(--rayon); padding: 1.2rem; max-width: 90vw; text-align: center; }
 .ta-ca-va::backdrop { background: rgba(0, 0, 0, 0.6); }
 .ta-compte { font-size: 2.5rem; font-weight: 800; color: var(--danger); margin: 0.3rem 0; }
+
+/* ---------- Traversée sous la Manche ---------- */
+.bouton-entete {
+    min-width: 48px; min-height: 48px; font-size: 1.3rem; cursor: pointer;
+    border: 2px solid var(--accent); border-radius: var(--rayon); background: transparent;
+}
+body.remous { animation: remous 0.25s linear 6; }
+@keyframes remous {
+    0%, 100% { transform: translate(0, 0); }
+    25% { transform: translate(-6px, 2px); }
+    50% { transform: translate(5px, -2px); }
+    75% { transform: translate(-3px, -1px); }
+}
+/* Accessibilité : si l'utilisateur a demandé moins d'animations, le tremblement est très léger */
+@media (prefers-reduced-motion: reduce) {
+    body.remous { animation: remous 0.4s linear 1; }
+}
+.tr-trajet { display: flex; align-items: center; gap: 0.5rem; font-size: 1.4rem; margin: 0.6rem 0 0.2rem; }
+.tr-rail { position: relative; flex: 1; height: 12px; background: var(--bord); border-radius: 6px; }
+.tr-barre { height: 100%; width: 0; background: var(--accent); border-radius: 6px; transition: width 0.9s linear; }
+.tr-train { position: absolute; top: -14px; left: -14px; font-size: 1.5rem; transition: left 0.9s linear; }
+.tr-message {
+    font-size: 1.15rem; font-weight: bold; padding: 0.7rem 1rem; margin: 0.8rem 0;
+    border-left: 8px solid var(--accent); border-radius: var(--rayon);
+    background: color-mix(in srgb, var(--accent) 14%, var(--carte));
+}
+.tr-quiz { border: 2px solid var(--accent); border-radius: var(--rayon); padding: 0.8rem 1rem; margin: 0.8rem 0; }
+.tr-question { font-weight: bold; font-size: 1.1rem; }
+.tr-choix { display: grid; gap: 0.5rem; }
+.tr-choix .bouton-choix[data-niveau] { border-color: var(--niveau); background: color-mix(in srgb, var(--niveau) 15%, var(--carte)); }
 
 /* Texte lu par les lecteurs d'écran mais invisible à l'écran */
 .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
