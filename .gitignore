@@ -2,3 +2,4 @@ index_membres.json
 *.pyw
 .DS_Store
 node_modules/
+_test*.html

@@ -1,9 +1,0 @@
-<!doctype html><meta charset="utf-8"><body><iframe id="f" src="./index.html"></iframe><pre id="r"></pre>
-<script>
-const out=[]; const f=document.getElementById('f');
-const poser=(d,q)=>{d.getElementById('question').value=q; d.getElementById('form-assistant').requestSubmit(); out.push('Q: '+q+' → '+d.getElementById('reponse-texte').textContent.slice(0,70)+' ['+d.getElementById('reponse-source').textContent+']');};
-f.onload=()=>{const d=f.contentDocument; setTimeout(()=>{
- out.push(d.getElementById('ia-mesures').textContent);
- ["tempête de sable","que faire si j'ai très soif ?","mon pouls est très élevé","il fait froid la nuit","coup de chaleur","les UV"].forEach(q=>poser(d,q));
- document.getElementById('r').textContent=out.join('\n');},3000);};
-</script>
