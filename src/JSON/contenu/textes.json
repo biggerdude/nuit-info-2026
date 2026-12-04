@@ -56,7 +56,13 @@
     "label_emplacement": "Emplacement",
     "label_utilite": "Utilité",
     "label_transmission": "Transmission",
-    "note_simulation": "Données simulées (jumeau numérique) : 1 seconde réelle = 2 minutes de mission."
+    "note_simulation": "Données simulées (jumeau numérique) : 1 seconde réelle = 2 minutes de mission.",
+    "checklist_choisir": "Choisis ta sortie pour préparer ton paquetage :",
+    "label_duree": "Durée",
+    "pret_depart": "✔ Départ autorisé : tout le matériel critique est prêt.",
+    "manque_critiques": "✖ Départ déconseillé : {n} élément(s) critique(s) manquant(s).",
+    "heure_libre": "Au besoin",
+    "tache_en_retard": "En retard"
   },
   "en": {
     "app_titre": "Explorer's Assistant",
@@ -115,6 +121,12 @@
     "label_emplacement": "Location",
     "label_utilite": "Purpose",
     "label_transmission": "Transmission",
-    "note_simulation": "Simulated data (digital twin): 1 real second = 2 mission minutes."
+    "note_simulation": "Simulated data (digital twin): 1 real second = 2 mission minutes.",
+    "checklist_choisir": "Choose your outing to prepare your pack:",
+    "label_duree": "Duration",
+    "pret_depart": "✔ Ready to go: all critical gear is packed.",
+    "manque_critiques": "✖ Do not leave yet: {n} critical item(s) missing.",
+    "heure_libre": "As needed",
+    "tache_en_retard": "Overdue"
   }
 }

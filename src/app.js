@@ -92,7 +92,7 @@ async function demarrer() {
         changerLangue(etat.langue === "fr" ? "en" : "fr");
     });
     // On charge tous les fichiers en parallèle ; si l'un manque, l'appli continue sans lui
-    const noms = ["textes", "identite", "seuils", "alertes"];
+    const noms = ["textes", "identite", "seuils", "alertes", "checklists", "taches"];
     const resultats = await Promise.allSettled(noms.map(chargerJSON));
     resultats.forEach((r, i) => {
         if (r.status === "fulfilled") contenu[noms[i]] = r.value;
@@ -104,6 +104,9 @@ async function demarrer() {
     // Défini dans bracelet.js ; on vérifie qu'il est bien chargé pour ne pas tout bloquer
     if (typeof demarrerBracelet === "function") demarrerBracelet();
     else console.error("bracelet.js n'est pas chargé");
+    // La check-list utilise l'horloge du bracelet : on la démarre après
+    if (typeof demarrerChecklist === "function") demarrerChecklist();
+    else console.error("checklist.js n'est pas chargé");
 }
 
 // Les scripts sont chargés avec "defer" : le HTML est prêt quand on démarre

@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-title" content="Fennec">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <link rel="stylesheet" href="./style.css?v=3">
+    <link rel="stylesheet" href="./style.css?v=4">
 </head>
 <body>
 
@@ -107,7 +107,24 @@
 
         <section id="checklist" class="carte">
             <h2 data-cle="titre_checklist"></h2>
-            <p class="a-venir">🚧 Bientôt / coming soon</p>
+
+            <!-- Choix de la sortie (boutons générés depuis checklists.json) -->
+            <p data-cle="checklist_choisir"></p>
+            <div id="choix-sorties" class="choix-sorties"></div>
+
+            <div id="liste-sortie" hidden>
+                <!-- Verdict : départ autorisé ou non (aria-live : annoncé aux lecteurs d'écran) -->
+                <p id="verdict-sortie" class="verdict" aria-live="polite"></p>
+                <progress id="progression-sortie" value="0" max="1"></progress>
+                <p id="progression-texte" class="petit"></p>
+                <ul id="items-sortie" class="liste-cases"></ul>
+                <button id="btn-decocher" type="button" class="bouton" data-cle="btn_decocher"></button>
+            </div>
+
+            <!-- Tâches de maintenance (taches.json) -->
+            <h3 data-cle="titre_taches"></h3>
+            <div id="filtres-taches" class="filtres"></div>
+            <ul id="liste-taches" class="liste-cases"></ul>
         </section>
 
         <section id="assistance" class="carte">
@@ -124,7 +141,8 @@
     <!-- "defer" : les scripts s'exécutent une fois le HTML chargé, dans cet ordre -->
     <!-- ?v=3 : numéro de version, à augmenter quand on modifie un fichier, pour que
          le navigateur ne réutilise pas une vieille copie gardée en mémoire -->
-    <script src="./app.js?v=3" defer></script>
-    <script src="./bracelet.js?v=3" defer></script>
+    <script src="./app.js?v=4" defer></script>
+    <script src="./bracelet.js?v=4" defer></script>
+    <script src="./checklist.js?v=4" defer></script>
 </body>
 </html>

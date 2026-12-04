@@ -7,7 +7,7 @@
    ============================================================ */
 
 // Changer ce numéro force les téléphones à refaire le cache
-const VERSION = "fennec-v3";
+const VERSION = "fennec-v4";
 
 // Les fichiers à ranger dès l'installation (l'appli complète)
 const FICHIERS = [
@@ -16,6 +16,7 @@ const FICHIERS = [
     "./style.css",
     "./app.js",
     "./bracelet.js",
+    "./checklist.js",
     "./manifest.json",
     "./img/icone.svg",
     "./img/icone-192.png",

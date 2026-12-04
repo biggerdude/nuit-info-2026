@@ -181,5 +181,53 @@ footer {
 .identite dd { margin: 0; }
 .note { font-size: 0.8rem; color: var(--texte-doux); font-style: italic; }
 
+/* ---------- Check-lists et tâches ---------- */
+.choix-sorties {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+.bouton-choix {
+    display: flex; flex-direction: column; align-items: flex-start; gap: 0.2rem;
+    min-height: 64px; padding: 0.6rem 0.8rem; text-align: left;
+    border: 2px solid var(--bord); border-radius: var(--rayon);
+    background: var(--carte); color: var(--texte); font-size: 0.95rem; cursor: pointer;
+}
+.bouton-choix small { color: var(--texte-doux); }
+.bouton-choix[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, var(--carte)); }
+
+.verdict {
+    font-weight: bold; font-size: 1.15rem;
+    padding: 0.6rem 0.9rem; border-radius: var(--rayon);
+    color: white; background: var(--niveau);
+}
+progress { width: 100%; height: 14px; accent-color: var(--accent); }
+.petit { font-size: 0.85rem; color: var(--texte-doux); margin: 0.2rem 0 0.6rem; }
+
+.liste-cases { list-style: none; padding: 0; margin: 0 0 1rem; }
+.liste-cases li { border-bottom: 1px solid var(--bord); }
+.liste-cases li[data-niveau="danger"] { border-left: 4px solid var(--danger); }
+.liste-cases li[data-niveau="normal"] span:last-of-type { text-decoration: line-through; color: var(--texte-doux); }
+.liste-cases label {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem;
+    min-height: 52px; padding: 0.4rem 0.5rem; cursor: pointer;
+}
+.liste-cases input[type="checkbox"] { width: 28px; height: 28px; accent-color: var(--ok); flex-shrink: 0; }
+.heure-tache { font-weight: bold; min-width: 3.2rem; color: var(--accent); }
+.badge-critique, .badge-retard {
+    font-size: 0.75rem; font-weight: bold; text-transform: uppercase;
+    padding: 0.1rem 0.5rem; border-radius: 999px; color: white;
+}
+.badge-critique { background: var(--danger); }
+.badge-retard { background: var(--attention); }
+
+.filtres { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 0.6rem; }
+.filtre {
+    min-height: 40px; padding: 0 0.8rem; border-radius: 999px;
+    border: 2px solid var(--bord); background: var(--carte); color: var(--texte); cursor: pointer;
+}
+.filtre[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: bold; }
+
 /* Accessibilité : contour bien visible pour la navigation au clavier */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
