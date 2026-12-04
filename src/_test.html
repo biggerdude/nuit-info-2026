@@ -1,17 +1,9 @@
-<!doctype html><body><iframe id="f" src="./index.html" style="width:400px;height:800px"></iframe><pre id="r"></pre>
+<!doctype html><meta charset="utf-8"><body><iframe id="f" src="./index.html"></iframe><pre id="r"></pre>
 <script>
 const out=[]; const f=document.getElementById('f');
-const lire=(d)=>[d.getElementById('btn-depassement').textContent, d.getElementById('btn-depassement').className, d.querySelector('#statut-bracelet .statut-titre').textContent, [...d.querySelectorAll('.mesure .valeur')].map(e=>e.textContent).join(' / ')].join(' | ');
-f.onload=()=>{const d=f.contentDocument;
- setTimeout(()=>{out.push('avant  : '+lire(d)); d.getElementById('btn-depassement').click();
- setTimeout(()=>{out.push('pendant: '+lire(d));
-  setTimeout(()=>{out.push('après 25s: '+lire(d)); d.getElementById('btn-depassement').click();
-   setTimeout(()=>{out.push('arrêt+8s: '+lire(d));
-    d.getElementById('bouton-langue').click(); out.push('EN: '+lire(d));
-    // check-list : choisir 1re sortie, cocher tous les critiques
-    d.querySelector('#choix-sorties button').click();
-    out.push('verdict: '+d.getElementById('verdict-sortie').textContent);
-    d.querySelectorAll('#items-sortie input').forEach(c=>{c.click();});
-    out.push('verdict après: '+d.getElementById('verdict-sortie').textContent+' | '+d.getElementById('progression-texte').textContent);
-    document.getElementById('r').textContent=out.join('\n');},8000);},25000);},1000);},2000);};
+const poser=(d,q)=>{d.getElementById('question').value=q; d.getElementById('form-assistant').requestSubmit(); out.push('Q: '+q+' → '+d.getElementById('reponse-texte').textContent.slice(0,70)+' ['+d.getElementById('reponse-source').textContent+']');};
+f.onload=()=>{const d=f.contentDocument; setTimeout(()=>{
+ out.push(d.getElementById('ia-mesures').textContent);
+ ["tempête de sable","que faire si j'ai très soif ?","mon pouls est très élevé","il fait froid la nuit","coup de chaleur","les UV"].forEach(q=>poser(d,q));
+ document.getElementById('r').textContent=out.join('\n');},3000);};
 </script>

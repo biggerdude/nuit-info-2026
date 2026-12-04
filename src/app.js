@@ -39,6 +39,10 @@ function appliquerLangue() {
     document.querySelectorAll("[data-cle]").forEach((el) => {
         el.textContent = t(el.dataset.cle);
     });
+    // Textes d'aide dans les champs de saisie (placeholder)
+    document.querySelectorAll("[data-cle-placeholder]").forEach((el) => {
+        el.placeholder = t(el.dataset.clePlaceholder);
+    });
     // Le bouton affiche la langue vers laquelle on va basculer
     document.getElementById("bouton-langue").textContent = etat.langue === "fr" ? "EN" : "FR";
     afficherReseau();
@@ -92,7 +96,7 @@ async function demarrer() {
         changerLangue(etat.langue === "fr" ? "en" : "fr");
     });
     // On charge tous les fichiers en parallèle ; si l'un manque, l'appli continue sans lui
-    const noms = ["textes", "identite", "seuils", "alertes", "checklists", "taches"];
+    const noms = ["textes", "identite", "seuils", "alertes", "checklists", "taches", "quiz"];
     const resultats = await Promise.allSettled(noms.map(chargerJSON));
     resultats.forEach((r, i) => {
         if (r.status === "fulfilled") contenu[noms[i]] = r.value;
@@ -107,6 +111,9 @@ async function demarrer() {
     // La check-list utilise l'horloge du bracelet : on la démarre après
     if (typeof demarrerChecklist === "function") demarrerChecklist();
     else console.error("checklist.js n'est pas chargé");
+    // L'IA lit les mesures du bracelet : on la démarre en dernier
+    if (typeof demarrerIA === "function") demarrerIA();
+    else console.error("ia.js n'est pas chargé");
 }
 
 // Les scripts sont chargés avec "defer" : le HTML est prêt quand on démarre

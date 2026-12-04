@@ -1,0 +1,16 @@
+{
+  "nom": "Fennec-Risque v1",
+  "type": "régression logistique",
+  "cible": "probabilité de coup de chaleur dans les 30 prochaines minutes de mission",
+  "formule": "p = 1 / (1 + exp(-(biais + somme(poids * (valeur - centre) / echelle))))",
+  "calibrage": "poids fixés à partir des seuils médicaux de seuils.json (alerte 38,5 °C / 130 bpm) : un explorateur au repos donne p < 1 %, une montée de dune en plein soleil p ≈ 80 %, un coup de chaleur > 99 %",
+  "biais": -1.5,
+  "entrees": [
+    { "id": "tempCorps", "fr": "Température corporelle", "en": "Body temperature", "unite": "°C", "centre": 38.0, "echelle": 1.0, "poids": 2.2 },
+    { "id": "pouls", "fr": "Pouls", "en": "Heart rate", "unite": "bpm", "centre": 120, "echelle": 20, "poids": 0.9 },
+    { "id": "tempAir", "fr": "Température de l'air", "en": "Air temperature", "unite": "°C", "centre": 38, "echelle": 5, "poids": 0.5 },
+    { "id": "tendance", "fr": "Hausse de la température corporelle", "en": "Body temperature rise", "unite": "°C/h", "centre": 0, "echelle": 0.5, "poids": 1.0 }
+  ],
+  "zone_incertaine": [0.35, 0.65],
+  "mesures_minimum": 15
+}

@@ -231,5 +231,31 @@ progress { width: 100%; height: 14px; accent-color: var(--accent); }
 }
 .filtre[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); font-weight: bold; }
 
+/* ---------- Assistant IA ---------- */
+.risque {
+    border: 2px solid var(--niveau); border-radius: var(--rayon);
+    padding: 0.8rem 1rem; margin-bottom: 1rem;
+}
+.risque .nom { color: var(--texte-doux); font-size: 0.9rem; }
+.risque-ligne { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+.risque-pourcent { font-size: 2.6rem; font-weight: 800; color: var(--niveau); }
+.risque-ligne strong { color: var(--niveau); font-size: 1.2rem; }
+.risque summary { cursor: pointer; font-weight: bold; min-height: 32px; }
+.facteurs { padding-left: 1.2rem; font-size: 0.9rem; }
+.facteurs .hausse { color: var(--danger); }
+.facteurs .baisse { color: var(--ok); }
+
+.form-assistant { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+.form-assistant input {
+    flex: 1; min-width: 200px; min-height: 48px; padding: 0 0.8rem;
+    font-size: 1rem; border: 2px solid var(--bord); border-radius: var(--rayon);
+    background: var(--carte); color: var(--texte);
+}
+.reponse { font-size: 1.05rem; margin: 0.8rem 0 0.2rem; }
+.reponse:not(:empty) { border-left: 4px solid var(--accent); padding-left: 0.8rem; }
+
+/* Texte lu par les lecteurs d'écran mais invisible à l'écran */
+.visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
 /* Accessibilité : contour bien visible pour la navigation au clavier */
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }

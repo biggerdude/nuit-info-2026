@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-title" content="Fennec">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <link rel="stylesheet" href="./style.css?v=5">
+    <link rel="stylesheet" href="./style.css?v=6">
 </head>
 <body>
 
@@ -38,6 +38,7 @@
         <nav aria-label="Navigation principale">
             <div><a href="#cockpit" data-cle="nav_cockpit"></a></div>
             <div><a href="#checklist" data-cle="nav_checklist"></a></div>
+            <div><a href="#assistant" data-cle="nav_assistant"></a></div>
             <div><a href="#assistance" data-cle="nav_assistance"></a></div>
             <div><a href="#pied" data-cle="nav_pied"></a></div>
         </nav>
@@ -127,6 +128,36 @@
             <ul id="liste-taches" class="liste-cases"></ul>
         </section>
 
+        <!-- ===== Assistant IA hors ligne (défi Frugal AI) ===== -->
+        <section id="assistant" class="carte">
+            <h2 data-cle="titre_assistant"></h2>
+
+            <div id="risque" class="risque" data-niveau="normal" aria-live="polite">
+                <span class="nom" data-cle="titre_risque"></span>
+                <div class="risque-ligne">
+                    <span id="risque-pourcent" class="risque-pourcent">—</span>
+                    <strong id="risque-niveau"></strong>
+                </div>
+                <div class="barre"><div id="risque-barre" class="barre-remplie"></div></div>
+                <p id="risque-conseil"></p>
+                <details>
+                    <summary data-cle="pourquoi_risque"></summary>
+                    <ul id="risque-facteurs" class="facteurs"></ul>
+                </details>
+            </div>
+
+            <h3 data-cle="titre_question"></h3>
+            <form id="form-assistant" class="form-assistant">
+                <label for="question" class="visuellement-cache" data-cle="titre_question"></label>
+                <input id="question" type="text" autocomplete="off" data-cle-placeholder="question_exemple">
+                <button type="submit" class="bouton" data-cle="btn_demander"></button>
+            </form>
+            <p id="reponse-texte" class="reponse" aria-live="polite"></p>
+            <p id="reponse-source" class="petit"></p>
+
+            <p id="ia-mesures" class="note"></p>
+        </section>
+
         <section id="assistance" class="carte">
             <h2 data-cle="titre_assistance"></h2>
             <p class="a-venir">🚧 Bientôt / coming soon</p>
@@ -141,8 +172,9 @@
     <!-- "defer" : les scripts s'exécutent une fois le HTML chargé, dans cet ordre -->
     <!-- ?v=3 : numéro de version, à augmenter quand on modifie un fichier, pour que
          le navigateur ne réutilise pas une vieille copie gardée en mémoire -->
-    <script src="./app.js?v=5" defer></script>
-    <script src="./bracelet.js?v=5" defer></script>
-    <script src="./checklist.js?v=5" defer></script>
+    <script src="./app.js?v=6" defer></script>
+    <script src="./bracelet.js?v=6" defer></script>
+    <script src="./checklist.js?v=6" defer></script>
+    <script src="./ia.js?v=6" defer></script>
 </body>
 </html>
