@@ -1,30 +1,22 @@
-# Rendu National — Sujet 2018 : Fennec
+# Rendu — Défi national (Sujet 2018 : assistance numérique d'un explorateur en conditions extrêmes)
 
-> **Équipe** : seul contre tous (Hub Montpellier — IUT Montpellier-Sète)
-> **Application** : **Fennec** — *Jamais seul dans le désert* / *Never alone in the desert*
-> **URL de l'application** : `[À compléter dès la mise en ligne]`
-> **Dépôt** : https://github.com/biggerdude/nuit-info-2026
+**Adresse (champ « Adresse »)** : https://webinfo.iutmontp.univ-montp2.fr/~eladarissia/fennec/
 
----
+**Rendu (champ « Rendu », à copier tel quel)** :
 
-## 1. Présentation du projet
-**Fennec** est une application web (PWA) pensée pour mobile, utilisable par un explorateur en situation de fatigue extrême lors d'une mission en solitaire de 121 jours dans le désert du Namib.
+Sujet choisi : 2018 — l'assistance numérique d'un explorateur en conditions extrêmes (mission « Seul dans le Namib »).
 
-Principes de conception :
-- **Hors ligne par défaut** : HTML / CSS / JavaScript pur, sans framework ni CDN, données locales (`localStorage`).
-- **Ergonomie d'urgence** : gros boutons, messages d'alerte courts (≤ 100 caractères) avec action concrète immédiate, mode sombre, interface bilingue **FR / EN**.
+Fennec est une application web mobile (PWA installable sur l'écran d'accueil) qui fonctionne entièrement hors connexion, car l'explorateur n'a pas de réseau dans le désert. Interface pensée pour quelqu'un d'épuisé : gros boutons, messages courts, couleurs vert / orange / rouge, français et anglais.
 
-## 2. Les 3 volets du sujet 2018
+Cockpit numérique portable : le Bracelet Fennec (objet connecté simulé) affiche en direct la température corporelle et le pouls de l'explorateur, avec courbes, seuils médicaux, alertes claires, vibration et journal des alertes.
 
-1. **Cockpit numérique portable** (`#cockpit`)
-   - Suivi des mesures environnementales et physiologiques (température de l'air, température corporelle, hygrométrie, vent, pouls, réserve d'eau, indice UV).
-   - Seuils sourcés ([src/JSON/contenu/seuils.json](../src/JSON/contenu/seuils.json)) et alertes claires ([src/JSON/contenu/alertes.json](../src/JSON/contenu/alertes.json)).
-2. **Check-list, planification, suivi** (`#checklist`)
-   - Check-lists de sortie adaptées à la durée et aux conditions (courte, demi-journée, journée complète, sécurisation tempête) avec repérage des éléments critiques ([src/JSON/contenu/checklists.json](../src/JSON/contenu/checklists.json)).
-   - Tâches de maintenance et de suivi classées par fréquence (`quotidienne`, `avant-sortie`, `hebdomadaire`, `ponctuelle`) ([src/JSON/contenu/taches.json](../src/JSON/contenu/taches.json)).
-3. **Télé-assistance vie** (`#assistance`)
-   - Surveillance de la vigilance et des signes de fatigue via le **Bracelet Fennec**, avec remontée d'état vers le QG lorsque la liaison le permet.
+Check-list, planification, suivi : check-lists de paquetage selon la sortie (2 h à une journée, tempête de sable) avec un verdict « Départ autorisé » seulement si tout le matériel critique est coché ; tâches de maintenance reliées à l'horloge de mission, signalées « En retard » si elles ne sont pas faites ; tout est mémorisé dans le téléphone.
 
-## 3. État d'avancement
-- Données structurées bilingues (`src/JSON/contenu/`) : **prêtes** (`identite.json`, `seuils.json`, `checklists.json`, `taches.json`, `alertes.json`, `quiz.json`, `textes.json`).
-- Interface web (`src/index.html`, `src/style.css`, JS) et déploiement en ligne : **en cours** (personne A).
+Assistant IA hors ligne : un petit modèle (régression logistique, 1 Ko, sans internet ni serveur) calcule le risque de coup de chaleur dans les 30 minutes, explique son résultat et dit quand il n'est pas sûr ; un assistant répond aux questions de survie en citant ses sources.
+
+Aucune donnée ne quitte le téléphone (pas de compte, pas de traceur). Code en HTML/CSS/JavaScript pur, sans framework.
+
+Code source : https://github.com/biggerdude/nuit-info-2026
+Lien de secours : https://biggerdude.github.io/nuit-info-2026/
+
+**Document** : aucun.
