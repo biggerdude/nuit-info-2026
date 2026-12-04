@@ -1,21 +1,28 @@
-# Défi Le dRAMe de la pénurie — Image Docker minimale
+# Rendu — Le dRAMe de la pénurie
 
-> **Dépôt GitHub** : https://github.com/biggerdude/nuit-info-2026
-> **Image publiée (registre public)** : `[À compléter après build & push Docker Hub / GHCR]`
-> **Défi** : Le dRAMe de la pénurie (DO IT Montpellier)
+Mode de restitution : **envoyer les liens par e-mail à ndi@axithem.fr** (+ déposer les mêmes infos sur la plateforme).
 
----
+**Adresse (champ « Adresse »)** : https://github.com/users/biggerdude/packages/container/package/fennec
 
-## 1. Objectif
-Fournir l'image Docker la plus légère possible embarquant l'application web **Fennec** et fonctionnant **sans accès Internet** au lancement.
+**Rendu (champ « Rendu ») = corps de l'e-mail** :
 
-## 2. Architecture du `Dockerfile`
-*(À compléter dès que le `Dockerfile` est finalisé par la personne A)*
-- Image de base minimale servant uniquement les fichiers statiques (`src/`).
-- Aucun téléchargement (`curl`, `npm`, etc.) au démarrage du conteneur.
+Objet : Nuit de l'Info 2026 — Défi « Le dRAMe de la pénurie » — équipe « seul contre tous »
 
-## 3. Taille mesurée en local
-*(À mesurer après le build final avec `docker images`)* :
-- **Commande de build** : `docker build -t fennec:latest .`
-- **Taille sur disque** : `[À compléter]`
-- **Test hors ligne** : `docker run --network none -p 8080:80 fennec:latest` → `[À vérifier]`
+Bonjour,
+
+Voici le rendu de l'équipe « seul contre tous » (hub Montpellier) pour le défi « Le dRAMe de la pénurie ».
+
+- Image Docker publiée (registre public GitHub Container Registry) : ghcr.io/biggerdude/fennec:latest
+  Page de l'image : https://github.com/users/biggerdude/packages/container/package/fennec
+- Dépôt (Dockerfile à la racine) : https://github.com/biggerdude/nuit-info-2026
+- Taille : environ 380 Ko sur disque (139 Ko compressée).
+
+Lancer : docker run --rm -p 8080:8080 ghcr.io/biggerdude/fennec:latest puis ouvrir http://localhost:8080
+L'image contient tout le projet (application Fennec, sujet 2018) et fonctionne sans Internet : rien n'est téléchargé au lancement.
+
+Pourquoi si petite : image de départ vide (FROM scratch, sans système d'exploitation ni shell) ; un seul binaire, BusyBox recompilé avec uniquement son serveur web httpd (allnoconfig, statique, strip, ≈ 150 Ko) ; un site 100 % statique en HTML/CSS/JavaScript sans framework (≈ 200 Ko). Le serveur tourne avec un utilisateur non privilégié.
+
+Pas de démonstration de P = NP cette fois, désolés.
+
+Bonne journée,
+L'équipe « seul contre tous »

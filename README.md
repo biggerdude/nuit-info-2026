@@ -48,9 +48,30 @@ Puis ouvrir http://localhost:8000.
 ⚠️ Ouvrir `index.html` en double-cliquant (`file://`) ne suffit pas : le navigateur bloque alors le chargement des fichiers JSON et le service worker. Le service worker fonctionne en `https://` ou sur `localhost`.
 
 ### Option 3 — Docker
-Voir la section « Docker » plus bas (défi dRAMe).
+```bash
+docker run --rm -p 8080:8080 ghcr.io/biggerdude/fennec:latest
+```
+Puis ouvrir http://localhost:8080 (détails dans la section « Docker » plus bas).
 
 ---
+
+## Docker (défi « Le dRAMe de la pénurie »)
+Image publiée : **`ghcr.io/biggerdude/fennec:latest`** — environ **380 Ko sur disque** (139 Ko compressée).
+```bash
+docker pull ghcr.io/biggerdude/fennec:latest
+docker run --rm -p 8080:8080 ghcr.io/biggerdude/fennec:latest
+# puis ouvrir http://localhost:8080
+```
+Pour la reconstruire : `docker build -t fennec .` à la racine du dépôt.
+
+Comment elle est si petite ([`Dockerfile`](Dockerfile)) :
+- **image de départ vide** (`FROM scratch`) : pas de système d'exploitation, pas de shell ;
+- un seul binaire : **BusyBox recompilé avec uniquement son serveur web `httpd`** (`allnoconfig` + statique + `strip`) ≈ 150 Ko ;
+- le site est **100 % statique** (HTML/CSS/JS, aucun framework) : les fichiers sont simplement copiés ;
+- **aucun téléchargement au lancement** : l'image fonctionne sans Internet ;
+- le serveur tourne avec un utilisateur non privilégié.
+
+Construction, test et publication automatiques : [`.github/workflows/docker.yml`](.github/workflows/docker.yml).
 
 ## Tester le fonctionnement hors connexion
 1. Ouvrir l'application **une fois avec internet** et **recharger la page** : le service worker ([`src/sw.js`](src/sw.js)) met toute l'application en cache (≈ 136 Ko).
