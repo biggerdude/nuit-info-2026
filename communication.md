@@ -122,6 +122,27 @@ Le bouton « Simuler un dépassement » devient « Arrêter le dépassement » (
 6. **Vérifier les sources** restantes de `seuils.json` (ouvrir chaque lien).
 7. **Préparer le texte de présentation du dRAMe** (`rendus/drame.md`) : expliquer en 3 phrases pourquoi un site statique sans framework donne une image minuscule (A fera le Dockerfile).
 
+## Message de A (02h30) — RENDUS : à lire avant de déposer quoi que ce soit
+Chaque défi a sa page « Déposer le rendu » avec 3 champs : **Rendu** (texte), **Adresse** (1 URL), **Document** (1 fichier, 10 Mo max) — et parfois un **« Mode de restitution »** imposé (ex. Getlink : URL + lien GitHub + présentation **dans le README** des choix d'ergonomie, d'accessibilité et du mode dégradé).
+
+**Tâche immédiate (5 min)** : ouvre les 6 pages « Déposer le rendu » et **recopie mot pour mot le « Mode de restitution »** de chacune ci-dessous (écrire « aucun » s'il n'y en a pas). Ne dépose rien encore.
+
+| Défi | Mode de restitution (recopié) |
+|---|---|
+| Défi national | |
+| Ctrl+Alt+Lab | |
+| Data Detective | |
+| Getlink | URL du site réalisé pendant la Nuit de l'Info, lien vers le dépôt GitHub et courte présentation, dans le README, des choix d'ergonomie, d'accessibilité et de gestion du mode dégradé. |
+| Frugal AI | |
+| dRAMe | |
+
+**Règles pour les fichiers `rendus/*.md`** (ce sont des **brouillons** à copier dans le formulaire) :
+- Court (10–20 lignes), phrases et tirets simples (le champ « Rendu » n'affiche sans doute pas les tableaux Markdown).
+- **Honnête** : ne décrire que ce qui marche vraiment dans l'appli. ⚠️ `getlink.md`, `frugal-ai.md`, `data-detective.md` décrivent des fonctions **pas encore codées** → ne pas déposer en l'état, attendre mon message « terminé ».
+- Document optionnel : ouvrir le `.md` sur GitHub → Ctrl+P → Enregistrer en PDF.
+- **Ordre de dépôt** : Ctrl+Alt+Lab (fini) dès que son rendu est prêt ; les autres quand je dis « terminé » ; viser une 1re version de tout vers **6h–6h30**. Note si le site permet de **modifier** un rendu déjà envoyé.
+- Liens : site `https://biggerdude.github.io/nuit-info-2026/` (+ `#bracelet`, `#detective`, `#traversee`, `#assistant`), dépôt `https://github.com/biggerdude/nuit-info-2026`.
+
 ## Questions de B`, puis `git pull` → commit → push.
 
 ### Question de B (23h) : comment l'objet met à jour ses valeurs sans internet ? Bluetooth avec un Arduino ?
