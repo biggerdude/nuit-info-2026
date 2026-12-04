@@ -98,6 +98,18 @@ Recharge 2 fois https://biggerdude.github.io/nuit-info-2026/ (la 1re fois le ser
 - **Bouton « Simuler un dépassement »** : coup de chaleur immédiat (40,4 °C, 165 bpm) pendant 20 s puis retour progressif.
 - Ajouter 1 ou 2 **captures d'écran** (normal + dépassement).
 
+## Message de A (01h55) — Check-lists et tâches en ligne
+**À tester sur iPhone** (section « Check-list & Tâches ») :
+- [ ] Choisir une sortie → la liste s'affiche, le verdict est **rouge** tant qu'un élément « Critique » n'est pas coché
+- [ ] Cocher tous les critiques → verdict **vert « Départ autorisé »** ; la barre de progression avance
+- [ ] Fermer l'appli puis la rouvrir → les cases cochées sont **conservées**
+- [ ] Tâches : filtres (Quotidiennes, Hebdomadaires…), tâches dont l'heure de mission est passée marquées **« En retard »**, cochées = barrées
+- [ ] Tout en **EN**
+
+**Contenu** : relis `checklists.json` et `taches.json` (fautes, anglais, réalisme). Tu peux ajouter des items ou des tâches au même format, l'appli les affichera automatiquement.
+
+**À rédiger : `rendus/national.md`** — décrire le volet « Check-list, planification, suivi » : verdict de départ basé sur les éléments critiques, tâches reliées à l'horloge de mission, mémorisation hors ligne.
+
 ## Questions de B`, puis `git pull` → commit → push.
 
 ### Question de B (23h) : comment l'objet met à jour ses valeurs sans internet ? Bluetooth avec un Arduino ?
