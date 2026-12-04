@@ -110,6 +110,18 @@ Recharge 2 fois https://biggerdude.github.io/nuit-info-2026/ (la 1re fois le ser
 
 **À rédiger : `rendus/national.md`** — décrire le volet « Check-list, planification, suivi » : verdict de départ basé sur les éléments critiques, tâches reliées à l'horloge de mission, mémorisation hors ligne.
 
+## Message de A (02h20) — tâches pour la suite de la nuit
+Le bouton « Simuler un dépassement » devient « Arrêter le dépassement » (vert) : le coup de chaleur dure jusqu'à l'arrêt, puis les valeurs redescendent doucement. À retester sur iPhone.
+
+**Par ordre de priorité :**
+1. **Tests iPhone** du bracelet + check-list (listes ci-dessus) → `rendus/bugs.md`.
+2. **`rendus/ctrl-alt-lab.md`** : rédiger (tout est fait côté appli) + 2 captures (normal / dépassement).
+3. **`rendus/national.md`** : présentation de Fennec, volets cockpit + check-list (télé-assistance à venir).
+4. **Quiz (`quiz.json`)** : relire, vérifier qu'il y a 8–10 questions FR/EN justes — il servira au mode « Traversée sous la Manche » (Getlink).
+5. **Scénario de démo** (dans `rendus/national.md`) : une histoire de 1 min pour le jury, ex. « 07h, l'explorateur prépare sa sortie demi-journée… la check-list refuse le départ… 15h, montée de dune, le bracelet alerte… ».
+6. **Vérifier les sources** restantes de `seuils.json` (ouvrir chaque lien).
+7. **Préparer le texte de présentation du dRAMe** (`rendus/drame.md`) : expliquer en 3 phrases pourquoi un site statique sans framework donne une image minuscule (A fera le Dockerfile).
+
 ## Questions de B`, puis `git pull` → commit → push.
 
 ### Question de B (23h) : comment l'objet met à jour ses valeurs sans internet ? Bluetooth avec un Arduino ?
