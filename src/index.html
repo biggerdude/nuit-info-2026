@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-title" content="Fennec">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <link rel="stylesheet" href="./style.css?v=7">
+    <link rel="stylesheet" href="./style.css?v=8">
 </head>
 <body>
 
@@ -218,9 +218,45 @@
             <button id="dd-effacer" type="button" class="bouton" data-cle="dd_btn_effacer"></button>
         </section>
 
+        <!-- ===== Télé-assistance vie (volet 3 du sujet) ===== -->
         <section id="assistance" class="carte">
             <h2 data-cle="titre_assistance"></h2>
-            <p class="a-venir">🚧 Bientôt / coming soon</p>
+            <p data-cle="ta_intro"></p>
+
+            <!-- 1. Test de vigilance -->
+            <h3 data-cle="ta_titre_test"></h3>
+            <div id="ta-vigilance" class="ta-vigilance" data-niveau="aucun" aria-live="polite">
+                <strong id="ta-niveau"></strong>
+                <span id="ta-resultat" class="petit"></span>
+            </div>
+            <button id="ta-zone" type="button" class="ta-zone" data-etat="repos" data-cle="ta_zone_repos"></button>
+            <div class="boutons">
+                <button id="ta-demarrer" type="button" class="bouton" data-cle="ta_btn_test"></button>
+                <button id="ta-reset-ref" type="button" class="bouton" data-cle="ta_btn_reset"></button>
+            </div>
+
+            <!-- 2. Contact avec le QG -->
+            <h3 data-cle="ta_titre_qg"></h3>
+            <div class="boutons">
+                <button id="ta-ok" type="button" class="bouton bouton-ok" data-cle="ta_btn_ok"></button>
+                <button id="ta-sos" type="button" class="bouton bouton-danger" data-cle="ta_btn_sos"></button>
+            </div>
+            <p class="petit"><strong data-cle="ta_apercu_label"></strong> <span id="ta-apercu"></span></p>
+            <p id="ta-file-etat" class="ta-file-etat" aria-live="polite"></p>
+            <ul id="ta-rapports" class="journal"></ul>
+            <button id="ta-tester-alarme" type="button" class="bouton" data-cle="ta_btn_tester_alarme"></button>
+            <p class="note" data-cle="ta_note"></p>
+
+            <!-- 3. Fenêtre « Tout va bien ? » (surveillance automatique) -->
+            <dialog id="ta-ca-va" class="ta-ca-va" aria-labelledby="ta-ca-va-titre">
+                <h3 id="ta-ca-va-titre" data-cle="ta_ca_va_titre"></h3>
+                <p data-cle="ta_ca_va_texte"></p>
+                <p class="ta-compte"><span id="ta-ca-va-compte">20</span> s</p>
+                <div class="boutons">
+                    <button id="ta-ca-va-oui" type="button" class="bouton bouton-ok" data-cle="ta_btn_ok"></button>
+                    <button id="ta-ca-va-sos" type="button" class="bouton bouton-danger" data-cle="ta_btn_sos"></button>
+                </div>
+            </dialog>
         </section>
     </main>
 
@@ -232,10 +268,11 @@
     <!-- "defer" : les scripts s'exécutent une fois le HTML chargé, dans cet ordre -->
     <!-- ?v=3 : numéro de version, à augmenter quand on modifie un fichier, pour que
          le navigateur ne réutilise pas une vieille copie gardée en mémoire -->
-    <script src="./app.js?v=7" defer></script>
-    <script src="./bracelet.js?v=7" defer></script>
-    <script src="./checklist.js?v=7" defer></script>
-    <script src="./ia.js?v=7" defer></script>
-    <script src="./detective.js?v=7" defer></script>
+    <script src="./app.js?v=8" defer></script>
+    <script src="./bracelet.js?v=8" defer></script>
+    <script src="./checklist.js?v=8" defer></script>
+    <script src="./ia.js?v=8" defer></script>
+    <script src="./detective.js?v=8" defer></script>
+    <script src="./teleassistance.js?v=8" defer></script>
 </body>
 </html>

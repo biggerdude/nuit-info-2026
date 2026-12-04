@@ -271,6 +271,25 @@ progress { width: 100%; height: 14px; accent-color: var(--accent); }
     border: 2px solid var(--bord); border-radius: var(--rayon); background: var(--carte); color: var(--texte);
 }
 
+/* ---------- Télé-assistance ---------- */
+[data-niveau="aucun"] { --niveau: var(--bord); }
+.ta-vigilance { border-left: 8px solid var(--niveau); padding: 0.5rem 0.9rem; margin-bottom: 0.6rem; display: flex; flex-direction: column; }
+.ta-vigilance strong { font-size: 1.2rem; color: var(--texte); }
+.ta-zone {
+    width: 100%; min-height: 160px; margin: 0.4rem 0; border-radius: var(--rayon);
+    font-size: 1.4rem; font-weight: bold; cursor: pointer; touch-action: manipulation;
+    border: 3px dashed var(--bord); background: var(--fond); color: var(--texte-doux);
+}
+.ta-zone[data-etat="attente"] { border-style: solid; border-color: var(--attention); color: var(--texte); }
+.ta-zone[data-etat="go"] { background: var(--ok); border-color: var(--ok); color: white; font-size: 2rem; }
+.ta-zone[data-etat="ok"] { border-color: var(--ok); color: var(--ok); }
+.ta-zone[data-etat="erreur"] { border-color: var(--danger); color: var(--danger); }
+.bouton-ok { background: var(--ok); border-color: var(--ok); color: white; }
+.ta-file-etat { font-weight: bold; }
+.ta-ca-va { border: 4px solid var(--danger); border-radius: var(--rayon); padding: 1.2rem; max-width: 90vw; text-align: center; }
+.ta-ca-va::backdrop { background: rgba(0, 0, 0, 0.6); }
+.ta-compte { font-size: 2.5rem; font-weight: 800; color: var(--danger); margin: 0.3rem 0; }
+
 /* Texte lu par les lecteurs d'écran mais invisible à l'écran */
 .visuellement-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 

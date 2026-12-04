@@ -116,6 +116,8 @@ async function demarrer() {
     else console.error("ia.js n'est pas chargé");
     if (typeof demarrerDetective === "function") demarrerDetective();
     else console.error("detective.js n'est pas chargé");
+    if (typeof demarrerTeleassistance === "function") demarrerTeleassistance();
+    else console.error("teleassistance.js n'est pas chargé");
 }
 
 // Les scripts sont chargés avec "defer" : le HTML est prêt quand on démarre

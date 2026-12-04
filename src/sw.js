@@ -7,7 +7,7 @@
    ============================================================ */
 
 // Changer ce numéro force les téléphones à refaire le cache
-const VERSION = "fennec-v7";
+const VERSION = "fennec-v8";
 
 // Les fichiers à ranger dès l'installation (l'appli complète)
 const FICHIERS = [
@@ -19,6 +19,7 @@ const FICHIERS = [
     "./checklist.js",
     "./ia.js",
     "./detective.js",
+    "./teleassistance.js",
     "./JSON/modele-risque.json",
     "./manifest.json",
     "./img/icone.svg",
