@@ -22,6 +22,7 @@ Un explorateur passe 121 jours seul dans le désert du Namib, **sans réseau**, 
 | **Assistant IA hors ligne** | `#assistant` | Risque de coup de chaleur (régression logistique, 1 Ko), explication, gestion de l'incertitude ; questions/réponses avec sources |
 | **Data Detective** | `#detective` (menu « Vérifier ») | Sources du risque, 3 incohérences rejouables (manquante, impossible, doublon), décision tracée |
 | **Télé-assistance vie** | `#assistance` | Test de vigilance, « Tout va bien ? » automatique, rapports au QG en file d'attente hors ligne |
+| **Mode Traversée sous la Manche** | `#traversee` | Trajet de 35 min sans connexion, 5 événements, quiz familial bilingue hors ligne |
 
 Défis relevés : Ctrl+Alt+Lab · Frugal AI Challenge · Data Detective · Getlink « Mission sous la Manche » · Le dRAMe de la pénurie.
 
@@ -129,8 +130,28 @@ Le contenu (textes, seuils médicaux, check-lists, quiz) est séparé du code da
 - **Rapports au QG en file d'attente** quand le réseau est absent, envoi automatique à son retour.
 - **Données douteuses** : l'IA répond « Incertain » plutôt que d'affirmer ; Data Detective corrige une mesure manquante, impossible ou en double.
 - Si un fichier de contenu manque, l'application continue de fonctionner (les modules sont indépendants).
+- **Mode Traversée** : coupure de connexion simulée, messages clairs à chaque changement d'état, rapports envoyés automatiquement au retour du réseau (voir section dédiée).
+- **Mode sombre** (bouton 🌙 ou automatique dans le tunnel) et **tremblement réduit** si l'utilisateur a demandé moins d'animations (`prefers-reduced-motion`).
 
 ---
+
+## Mode « Traversée sous la Manche » (défi Getlink Eurotunnel)
+Démo : https://webinfo.iutmontp.univ-montp2.fr/~eladarissia/fennec/#traversee — code : [`src/traversee.js`](src/traversee.js)
+
+**Comment l'utiliser** : bouton **« 🚆 Embarquer (35 min) »**. Le trajet est accéléré (1 s réelle = 1 min) ; chaque événement peut aussi être déclenché à la main avec les boutons en dessous.
+
+| Minute | Événement | Réaction de l'application |
+|---|---|---|
+| 0 | Départ | **Connexion coupée** : pastille « Hors ligne », l'application continue ; les rapports au QG passent en file d'attente |
+| 2 | 🌊 Remous | L'écran **tremble** (et le téléphone vibre) |
+| 5 | 🌑 Tunnel | **Mode sombre** (repos des yeux, économie de batterie) |
+| 10 | 🇬🇧 Contrôle britannique | Toute l'interface passe **en anglais** |
+| 15 | 🎲 Pause en famille | **Quiz survie hors ligne**, dans la langue du moment (défi bilingue) |
+| 30 | Sortie du tunnel | Retour à l'affichage clair |
+| 33 | 🇫🇷 Retour côté français | L'interface repasse **en français** |
+| 35 | Arrivée | **Réseau retrouvé** : les rapports en attente partent automatiquement |
+
+Chaque changement d'état est annoncé par **un message clair** (bandeau en haut de la section, lu par les lecteurs d'écran) et noté dans le **journal de la traversée**. Les fonctions essentielles (bracelet, alertes, check-list, IA, télé-assistance) restent utilisables pendant tout le trajet. Le mode sombre est aussi disponible à tout moment avec le bouton 🌙 de l'en-tête.
 
 ## IA frugale (défi Frugal AI)
 Explication complète et pédagogique : [COMMENT-MARCHE-L-IA.md](COMMENT-MARCHE-L-IA.md). Fiche technique : [`rendus/frugal-ai.md`](rendus/frugal-ai.md).
