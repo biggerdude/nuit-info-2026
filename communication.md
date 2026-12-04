@@ -125,16 +125,16 @@ Le bouton « Simuler un dépassement » devient « Arrêter le dépassement » (
 ## Message de A (02h30) — RENDUS : à lire avant de déposer quoi que ce soit
 Chaque défi a sa page « Déposer le rendu » avec 3 champs : **Rendu** (texte), **Adresse** (1 URL), **Document** (1 fichier, 10 Mo max) — et parfois un **« Mode de restitution »** imposé (ex. Getlink : URL + lien GitHub + présentation **dans le README** des choix d'ergonomie, d'accessibilité et du mode dégradé).
 
-**Tâche immédiate (5 min)** : ouvre les 6 pages « Déposer le rendu » et **recopie mot pour mot le « Mode de restitution »** de chacune ci-dessous (écrire « aucun » s'il n'y en a pas). Ne dépose rien encore.
+~~**Tâche immédiate (5 min)** : ouvre les 6 pages « Déposer le rendu » et **recopie mot pour mot le « Mode de restitution »** de chacune ci-dessous (écrire « aucun » s'il n'y en a pas).~~ ✅ fait par A (leader) à partir de ses captures. Ne dépose rien : **seul A (leader) a le bouton « Déposer le rendu »**.
 
 | Défi | Mode de restitution (recopié) |
 |---|---|
-| Défi national | |
-| Ctrl+Alt+Lab | |
-| Data Detective | |
+| Défi national | aucun (champ libre) |
+| Ctrl+Alt+Lab | Lien direct vers la page de l'objet **intégrée au site** + **2 à 3 phrases** : ce qu'est l'objet, ce qu'il mesure, quel seuil déclenche quelle réaction. Non évalués : objet hors sujet, données figées, page isolée, pas de bouton « Simuler un dépassement ». |
+| Data Detective | Lien de l'appli + **lien du code source**. Indiquer **où trouver le contrôle et comment rejouer le cas**. Joindre une **démo de 90 s max OU 3 captures légendées** (le résultat, l'incohérence, la décision enregistrée). |
 | Getlink | URL du site réalisé pendant la Nuit de l'Info, lien vers le dépôt GitHub et courte présentation, dans le README, des choix d'ergonomie, d'accessibilité et de gestion du mode dégradé. |
-| Frugal AI | |
-| dRAMe | |
+| Frugal AI | 1) **Dépôt GitHub** avec README : présentation, installation/exécution, dépendances, **comment tester hors connexion**. 2) **Vidéo de 3 min max** : problème, solution, intégration à l'appli nationale, démo **connecté ET hors connexion**. 3) **Fiche technique 2 pages max** (PDF ou Markdown) : architecture, technos/modèles, justification frugale, résultats des tests et mesures, limites et perspectives. Lien de démo en ligne facultatif. |
+| dRAMe | **Envoyer par e-mail à ndi@axithem.fr** les liens (image Docker publiée + dépôt). |
 
 **Règles pour les fichiers `rendus/*.md`** (ce sont des **brouillons** à copier dans le formulaire) :
 - Court (10–20 lignes), phrases et tirets simples (le champ « Rendu » n'affiche sans doute pas les tableaux Markdown).
@@ -158,6 +158,18 @@ Section « Assistant IA » : https://biggerdude.github.io/nuit-info-2026/#assist
 - Hors ligne : PWA + service worker → tout fonctionne en mode avion (démo à filmer / capturer).
 - Mesures : temps moyen de calcul (sur 1000 calculs) et taille du modèle affichés dans l'appli ; à relever sur ton iPhone et mon Redmi pour la doc (+ modèle de téléphone).
 - Limites honnêtes : poids calibrés à la main sur des seuils médicaux, pas entraînés sur de vraies données de patients.
+
+## Message de A (03h10) — conséquences des modes de restitution : tes nouvelles tâches
+Seul A peut déposer : **toi tu prépares, A copie-colle**. Le site officiel reste **https://biggerdude.github.io/nuit-info-2026/** (copie sur l'intranet IUT seulement en secours, si elle est accessible en 4G hors IUT **et** en https).
+
+**Priorités pour toi (B) :**
+1. **Ctrl+Alt+Lab** → réécris `rendus/ctrl-alt-lab.md` en **2 à 3 phrases seulement** (objet, mesures, seuils → réaction : 38,5 °C / 130 bpm = vigilance orange ; 40 °C / 160 bpm = alerte rouge qui clignote + vibration + journal). Lien : `https://biggerdude.github.io/nuit-info-2026/#bracelet`. → **déposable tout de suite**.
+2. **Frugal AI — vidéo de 3 min max** (la plus grosse tâche) : enregistrement d'écran de l'iPhone (Centre de contrôle → bouton ⏺). Plan : 30 s problème (explorateur sans réseau, coup de chaleur) → 60 s solution (risque %, « Pourquoi ? », assistant avec source) → 30 s intégration (le risque suit le bracelet, « Simuler un dépassement ») → 60 s **démo en ligne puis en mode avion** (montrer la pastille rouge « Hors ligne » et que tout marche). Mettre la vidéo sur YouTube **non répertoriée** (ou Google Drive en lien public) → on mettra le lien dans le rendu (le champ Document est limité à 10 Mo, 1 fichier).
+3. **Frugal AI — fiche technique 2 pages max** : `rendus/frugal-ai.md`, à partir de `COMMENT-MARCHE-L-IA.md` (architecture : PWA + service worker + ia.js + modele-risque.json ; technos : HTML/CSS/JS pur, régression logistique, recherche TF-IDF ; justification frugale ; **mesures relevées sur ton iPhone et le Redmi** ; limites : poids réglés à la main, pas de vraies données patients, assistant limité au contenu de l'appli). Export PDF → ce sera le fichier joint.
+4. **Data Detective** (quand A dit « terminé ») : **3 captures légendées** (le résultat, l'incohérence rejouée, la décision enregistrée) → un seul PDF.
+5. **Getlink** (quand A dit « terminé ») : A écrira la section README demandée ; toi tu testes le mode Traversée.
+
+A s'occupe : README (installation, dépendances, test hors ligne, section Getlink), Data Detective, Docker + e-mail dRAMe, mode Traversée.
 
 ## Questions de B`, puis `git pull` → commit → push.
 
