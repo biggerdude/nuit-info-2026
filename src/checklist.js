@@ -27,6 +27,9 @@ const check = {
 };
 
 // Texte FR ou EN d'un objet de contenu : { fr: "...", en: "..." } ou { titre_fr, titre_en }
+// Deux-points : espace avant en français ("Durée : 2 h"), pas en anglais ("Duration: 2 h")
+const deuxPoints = () => (etat.langue === "fr" ? " : " : ": ");
+
 const traduire = (objet, champ = "") => objet[(champ ? champ + "_" : "") + etat.langue] ?? objet[champ ? champ + "_fr" : "fr"];
 
 /* ============================================================
@@ -42,7 +45,7 @@ function afficherChoixSorties() {
         bouton.setAttribute("aria-pressed", liste.id === check.sortieChoisie);
         bouton.innerHTML = `<strong></strong><small></small>`;
         bouton.querySelector("strong").textContent = traduire(liste, "titre");
-        bouton.querySelector("small").textContent = `${t("label_duree")} : ${liste.duree_heures} h`;
+        bouton.querySelector("small").textContent = `${t("label_duree")}${deuxPoints()}${liste.duree_heures} h`;
         bouton.addEventListener("click", () => {
             check.sortieChoisie = liste.id;
             memoire.ecrire("sortie_choisie", liste.id);
@@ -94,7 +97,7 @@ function afficherChecklist() {
 
     document.getElementById("progression-sortie").value = faits;
     document.getElementById("progression-sortie").max = total;
-    document.getElementById("progression-texte").textContent = `${t("progression_label")} : ${faits}/${total}`;
+    document.getElementById("progression-texte").textContent = `${t("progression_label")}${deuxPoints()}${faits}/${total}`;
 
     const verdict = document.getElementById("verdict-sortie");
     if (critiquesManquants === 0) {

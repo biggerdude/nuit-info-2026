@@ -168,6 +168,8 @@ footer {
     background: var(--carte); color: var(--accent); cursor: pointer;
 }
 .bouton-danger { background: var(--danger); border-color: var(--danger); color: white; }
+/* Dépassement en cours : le bouton devient "Arrêter", en vert */
+.bouton-danger.actif { background: var(--ok); border-color: var(--ok); }
 
 .journal { list-style: none; padding: 0; margin: 0; font-size: 0.9rem; }
 .journal li {

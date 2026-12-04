@@ -21,7 +21,7 @@ const bracelet = {
     pouls: 60,                          // battements par minute
     tempAir: 20,                        // °C (contexte, sert au calcul)
     montee: 0,                          // minutes restantes d'une montée de dune (effort intense)
-    depassement: 0,                     // secondes restantes du dépassement simulé
+    depassement: false,                 // true tant que le dépassement simulé est actif
     historique: [],                     // [{heure, tempCorps, pouls, tempAir, activite}]
     alertes: [],                        // journal des alertes (pour la traçabilité)
     statutPrecedent: "normal",
@@ -68,10 +68,9 @@ function simulerUnPas() {
     // Pouls cible : repos + effort + le corps qui chauffe fait accélérer le cœur
     let ciblePouls = 58 + 62 * bracelet.effort + Math.max(0, bracelet.tempCorps - 37) * 12;
 
-    // Dépassement simulé (bouton) : coup de chaleur forcé pendant quelques secondes
-    if (bracelet.depassement > 0) {
+    // Dépassement simulé (bouton) : coup de chaleur forcé tant qu'on ne l'arrête pas
+    if (bracelet.depassement) {
         cibleCorps = 40.4; ciblePouls = 165; activite = "effort";
-        bracelet.depassement--;
     }
 
     // Le corps a de l'inertie (lent), le cœur réagit vite
@@ -220,6 +219,14 @@ function afficherIdentite() {
     document.getElementById("objet-mesures").textContent = (o.mesures || []).map((m) => `${m[l]} (${m.unite})`).join(", ");
 }
 
+// Texte et couleur du bouton selon l'état (aria-pressed : annoncé aux lecteurs d'écran)
+function majBoutonDepassement() {
+    const bouton = document.getElementById("btn-depassement");
+    bouton.textContent = t(bracelet.depassement ? "btn_arreter_depassement" : "btn_simuler_depassement");
+    bouton.setAttribute("aria-pressed", bracelet.depassement);
+    bouton.classList.toggle("actif", bracelet.depassement);
+}
+
 /* ---------- 6. Boucle principale ---------- */
 let dernierResultat = null;
 function tic() {
@@ -234,18 +241,26 @@ function demarrerBracelet() {
     // On "préchauffe" : 60 pas simulés pour avoir déjà une courbe au chargement
     for (let i = 0; i < 60; i++) simulerUnPas();
     afficherIdentite();
+    majBoutonDepassement();
     tic();
     setInterval(tic, 1000);
 
-    // Bouton « Simuler un dépassement » : coup de chaleur immédiat (exigé par le défi)
+    // Bouton « Simuler un dépassement » / « Arrêter le dépassement » (exigé par le défi)
+    // Un seul bouton qui bascule entre les deux états.
     document.getElementById("btn-depassement").addEventListener("click", () => {
-        bracelet.depassement = 20;          // pendant 20 s, puis retour progressif à la normale
-        bracelet.tempCorps = 40.4;          // réaction IMMÉDIATE : on dépasse tout de suite le seuil
-        bracelet.pouls = 165;
+        if (!bracelet.depassement) {
+            bracelet.depassement = true;    // coup de chaleur maintenu jusqu'à l'arrêt
+            bracelet.tempCorps = 40.4;      // réaction IMMÉDIATE : on dépasse tout de suite le seuil
+            bracelet.pouls = 165;
+        } else {
+            bracelet.depassement = false;   // arrêt : les valeurs redescendent progressivement
+        }
+        majBoutonDepassement();
         tic();
     });
     document.getElementById("btn-reinitialiser-bracelet").addEventListener("click", () => {
-        bracelet.depassement = 0;
+        bracelet.depassement = false;
+        majBoutonDepassement();
         bracelet.montee = 0;
         bracelet.tempCorps = 36.8;
         bracelet.pouls = 70;
@@ -257,6 +272,7 @@ function demarrerBracelet() {
     // Quand la langue change, on réaffiche les textes du bracelet
     surChangementLangue(() => {
         afficherIdentite();
+        majBoutonDepassement();
         if (dernierResultat) afficherBracelet(dernierResultat, bracelet.historique[bracelet.historique.length - 1]);
     });
 }

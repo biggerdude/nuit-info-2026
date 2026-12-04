@@ -62,7 +62,8 @@
     "pret_depart": "✔ Départ autorisé : tout le matériel critique est prêt.",
     "manque_critiques": "✖ Départ déconseillé : {n} élément(s) critique(s) manquant(s).",
     "heure_libre": "Au besoin",
-    "tache_en_retard": "En retard"
+    "tache_en_retard": "En retard",
+    "btn_arreter_depassement": "Arrêter le dépassement"
   },
   "en": {
     "app_titre": "Explorer's Assistant",
@@ -127,6 +128,7 @@
     "pret_depart": "✔ Ready to go: all critical gear is packed.",
     "manque_critiques": "✖ Do not leave yet: {n} critical item(s) missing.",
     "heure_libre": "As needed",
-    "tache_en_retard": "Overdue"
+    "tache_en_retard": "Overdue",
+    "btn_arreter_depassement": "Stop threshold breach"
   }
 }

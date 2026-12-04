@@ -16,7 +16,7 @@
     <meta name="apple-mobile-web-app-title" content="Fennec">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
-    <link rel="stylesheet" href="./style.css?v=4">
+    <link rel="stylesheet" href="./style.css?v=5">
 </head>
 <body>
 
@@ -83,7 +83,7 @@
                 </div>
 
                 <div class="boutons">
-                    <button id="btn-depassement" type="button" class="bouton bouton-danger" data-cle="btn_simuler_depassement"></button>
+                    <button id="btn-depassement" type="button" class="bouton bouton-danger" aria-pressed="false"></button>
                     <button id="btn-reinitialiser-bracelet" type="button" class="bouton" data-cle="btn_reinitialiser"></button>
                 </div>
 
@@ -141,8 +141,8 @@
     <!-- "defer" : les scripts s'exécutent une fois le HTML chargé, dans cet ordre -->
     <!-- ?v=3 : numéro de version, à augmenter quand on modifie un fichier, pour que
          le navigateur ne réutilise pas une vieille copie gardée en mémoire -->
-    <script src="./app.js?v=4" defer></script>
-    <script src="./bracelet.js?v=4" defer></script>
-    <script src="./checklist.js?v=4" defer></script>
+    <script src="./app.js?v=5" defer></script>
+    <script src="./bracelet.js?v=5" defer></script>
+    <script src="./checklist.js?v=5" defer></script>
 </body>
 </html>
