@@ -56,7 +56,7 @@ Puis ouvrir http://localhost:8080 (détails dans la section « Docker » plus ba
 ---
 
 ## Docker (défi « Le dRAMe de la pénurie »)
-Image publiée : **`ghcr.io/biggerdude/fennec:latest`** — environ **380 Ko sur disque** (139 Ko compressée).
+Image publiée : **`ghcr.io/biggerdude/fennec:latest`** — environ **190 Ko sur disque** (44 Ko compressée).
 ```bash
 docker pull ghcr.io/biggerdude/fennec:latest
 docker run --rm -p 8080:8080 ghcr.io/biggerdude/fennec:latest
@@ -66,8 +66,9 @@ Pour la reconstruire : `docker build -t fennec .` à la racine du dépôt.
 
 Comment elle est si petite ([`Dockerfile`](Dockerfile)) :
 - **image de départ vide** (`FROM scratch`) : pas de système d'exploitation, pas de shell ;
-- un seul binaire : **BusyBox recompilé avec uniquement son serveur web `httpd`** (`allnoconfig` + statique + `strip`) ≈ 150 Ko ;
-- le site est **100 % statique** (HTML/CSS/JS, aucun framework) : les fichiers sont simplement copiés ;
+- **notre propre mini serveur web en C** ([`docker/serveur.c`](docker/serveur.c), ~100 lignes : GET/HEAD, types MIME, 404), compilé en statique avec `-Os` et `strip` : **17,5 Ko** ;
+- le site est **100 % statique** (HTML/CSS/JS, aucun framework) et **minifié pendant la construction** ([`docker/minifier.mjs`](docker/minifier.mjs), esbuild) : ~110 Ko — le code lisible et commenté reste dans `src/` ;
+- seulement **2 couches** (serveur + site), aucun fichier système ;
 - **aucun téléchargement au lancement** : l'image fonctionne sans Internet ;
 - le serveur tourne avec un utilisateur non privilégié.
 
