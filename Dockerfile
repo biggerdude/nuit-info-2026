@@ -31,10 +31,10 @@ RUN echo "fennec:x:1000:1000::/site:/sbin/nologin" > /passwd.min
 # ---------- Étape 2 : image finale ----------
 FROM scratch
 COPY --from=compilation /passwd.min /etc/passwd
-COPY --from=compilation /busybox/busybox /httpd
+COPY --from=compilation /busybox/busybox /busybox
 COPY docker/httpd.conf /httpd.conf
 COPY src/ /site/
 USER fennec
 EXPOSE 8080
 # -f : premier plan · -p : port · -h : dossier du site · -c : types MIME (.json, .svg…)
-ENTRYPOINT ["/httpd", "httpd", "-f", "-p", "8080", "-h", "/site", "-c", "/httpd.conf"]
+ENTRYPOINT ["/busybox", "httpd", "-f", "-p", "8080", "-h", "/site", "-c", "/httpd.conf"]

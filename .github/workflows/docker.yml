@@ -27,6 +27,7 @@ jobs:
         run: |
           docker run -d --name fennec -p 8080:8080 ghcr.io/biggerdude/fennec:latest
           sleep 2
+          docker ps -a; docker logs fennec || true
           curl -fsS http://localhost:8080/ | grep -q "Fennec"
           curl -fsSI http://localhost:8080/sw.js | grep -i "content-type"
           curl -fsSI http://localhost:8080/JSON/contenu/textes.json | grep -i "content-type"
