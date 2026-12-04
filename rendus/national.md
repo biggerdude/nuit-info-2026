@@ -18,6 +18,10 @@ Télé-assistance vie : test de vigilance (temps de réaction comparé à la ré
 
 Data Detective (menu « Vérifier ») : chaque mesure est contrôlée avant le calcul du risque (donnée manquante, impossible ou en double).
 
+Mode « Traversée sous la Manche » : l'application reste utilisable connexion coupée (mode sombre, bascule français/anglais, quiz familial hors ligne) ; mode sombre disponible à tout moment (bouton 🌙).
+
+Déploiement : site statique servi depuis l'intranet de l'IUT et GitHub Pages ; image Docker minimale (≈ 190 Ko) : ghcr.io/biggerdude/fennec:latest.
+
 Aucune donnée ne quitte le téléphone (pas de compte, pas de traceur). Code en HTML/CSS/JavaScript pur, sans framework.
 
 Code source : https://github.com/biggerdude/nuit-info-2026
