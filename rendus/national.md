@@ -14,6 +14,10 @@ Check-list, planification, suivi : check-lists de paquetage selon la sortie (2 h
 
 Assistant IA hors ligne : un petit modèle (régression logistique, 1 Ko, sans internet ni serveur) calcule le risque de coup de chaleur dans les 30 minutes, explique son résultat et dit quand il n'est pas sûr ; un assistant répond aux questions de survie en citant ses sources.
 
+Télé-assistance vie : test de vigilance (temps de réaction comparé à la référence de l'explorateur : vigilant / fatigue / vigilance dégradée) ; surveillance automatique : si le risque est élevé et que le téléphone n'est plus touché, Fennec demande « Tout va bien ? » et alerte le QG sans réponse en 20 s ; boutons « Je vais bien » et « SOS » ; rapports au QG (vigilance, température, pouls, risque, tâches en retard) mis en file d'attente sans réseau et envoyés automatiquement à son retour (QG simulé).
+
+Data Detective (menu « Vérifier ») : chaque mesure est contrôlée avant le calcul du risque (donnée manquante, impossible ou en double).
+
 Aucune donnée ne quitte le téléphone (pas de compte, pas de traceur). Code en HTML/CSS/JavaScript pur, sans framework.
 
 Code source : https://github.com/biggerdude/nuit-info-2026
