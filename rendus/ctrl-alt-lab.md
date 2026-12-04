@@ -1,23 +1,9 @@
-# Défi Ctrl+Alt+Lab — Bracelet Fennec
+# Rendu — Ctrl+Alt+Lab : donnez vie à un objet connecté imaginaire
 
-> **Lien direct** : `[URL de l'appli]#bracelet` *(à compléter dès la mise en ligne)*
-> **Défi** : Ctrl+Alt+Lab (myDiL – EPSI Lille)
+**Adresse (champ « Adresse »)** : https://biggerdude.github.io/nuit-info-2026/#bracelet
 
----
+**Rendu (champ « Rendu », à copier tel quel)** :
 
-## 1. Identité de l'objet connecté
-Définie dans [src/JSON/contenu/identite.json](../src/JSON/contenu/identite.json) :
-- **Nom** : **Bracelet Fennec**
-- **Emplacement** : au poignet de l'explorateur
-- **Mesures** :
-  - Température corporelle (`°C`)
-  - Fréquence cardiaque / pouls (`bpm`)
-- **Utilité** : surveiller en temps réel les signes de fatigue et prévenir les coups de chaleur lors d'un effort prolongé dans le désert du Namib.
-- **Transmission (modèle réel)** : Bluetooth Low Energy (BLE) vers le téléphone de l'explorateur, sans besoin d'accès internet.
+Le Bracelet Fennec est un bracelet connecté porté au poignet de l'explorateur du sujet 2018 (mission « Seul dans le Namib ») : il mesure en continu sa température corporelle et son pouls et les transmet au téléphone en Bluetooth Low Energy, sans internet ; son jumeau numérique, intégré au cockpit du site Fennec, simule des données crédibles (horloge de mission accélérée, cycle jour/nuit de l'air, activité repos / marche / montée de dune, inertie de la température corporelle, bruit de capteur) affichées en direct avec jauges et courbes. À 38,5 °C ou 130 bpm l'application passe en « Vigilance requise » (orange) ; à 40 °C ou 160 bpm elle déclenche une « Alerte critique » : bandeau rouge clignotant, message « Risque de coup de chaleur », vibration du téléphone, entrée dans le journal des alertes et risque recalculé par l'assistant IA. Le bouton « Simuler un dépassement » provoque immédiatement ce cas, puis « Arrêter le dépassement » laisse les valeurs redescendre progressivement. Code : https://github.com/biggerdude/nuit-info-2026 (src/bracelet.js).
 
-## 2. Jumeau numérique et simulation
-*(Section à compléter avec les détails exacts du simulateur JS une fois implémenté dans `src/`)*
-- **Principe prévu** : évolution progressive des mesures dans le navigateur (cycle jour/nuit, dérive thermique liée à l'effort, bruit réaliste) — sans valeurs aléatoires incohérentes.
-- **Affichage en direct** : mise à jour automatique des jauges et du statut (`normal`, `attention`, `danger`).
-- **Réaction au dépassement de seuil** : déclenchement d'alertes bilingues courtes et actionnables définies dans [src/JSON/contenu/alertes.json](../src/JSON/contenu/alertes.json), basées sur les seuils médicaux et environnementaux sourcés dans [src/JSON/contenu/seuils.json](../src/JSON/contenu/seuils.json).
-- **Bouton « Simuler un dépassement »** : permet au jury de tester immédiatement la réaction au seuil critique.
+**Document** : aucun (facultatif).
