@@ -155,6 +155,7 @@ Chaque changement d'état est annoncé par **un message clair** (bandeau en haut
 
 ## IA frugale (défi Frugal AI)
 Explication complète et pédagogique : [COMMENT-MARCHE-L-IA.md](COMMENT-MARCHE-L-IA.md). Fiche technique : [`rendus/frugal-ai.md`](rendus/frugal-ai.md).
+🎬 **Vidéo de démonstration (en ligne puis en mode avion)** : https://drive.google.com/file/d/1u-85t4O9YjQwELAWLta0dTspy3Zjamri/view?usp=sharing
 - **Modèle** : régression logistique à 4 entrées (température corporelle, pouls, température de l'air, tendance sur 30 min), fichier [`src/JSON/modele-risque.json`](src/JSON/modele-risque.json) de **1 130 octets**.
 - **Assistant** : recherche par mots-clés pondérés (principe TF-IDF) dans les contenus de l'application, réponse avec sa source, « je ne sais pas » si rien ne correspond.
 - **Aucun LLM, aucun serveur, aucune bibliothèque.**
