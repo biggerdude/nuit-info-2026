@@ -1,14 +1,129 @@
-# nuit-info-2026
+# 🦊 Fennec — l'assistant de l'explorateur en conditions extrêmes
 
-Projet de l'équipe **« seul contre tous »** pour la Nuit de l'Info 2026 (3 → 4 décembre 2026).
+Projet de l'équipe **« seul contre tous »** (IUT Montpellier-Sète) pour la **Nuit de l'Info 2026**.
+**Sujet 2018 : l'assistance numérique d'un explorateur en conditions extrêmes** (mission « Seul dans le Namib »).
 
-🌐 **Site en ligne : https://biggerdude.github.io/nuit-info-2026/**
+| | |
+|---|---|
+| 🌐 **Application en ligne** | https://webinfo.iutmontp.univ-montp2.fr/~eladarissia/fennec/ |
+| 🌐 Lien de secours | https://biggerdude.github.io/nuit-info-2026/ |
+| 📦 Code source | https://github.com/biggerdude/nuit-info-2026 (dossier [`src/`](src)) |
+| 🧠 Comment marche l'IA | [COMMENT-MARCHE-L-IA.md](COMMENT-MARCHE-L-IA.md) |
 
-- **Sujet** : Sujet 2018 — L'assistance numérique d'un explorateur en conditions extrêmes
-- **Défis** : Ctrl+Alt+Lab · Frugal AI Challenge 2026 · Data Detective · Getlink Eurotunnel « Mission sous la Manche » · Le dRAMe de la pénurie
+---
 
-👉 Détail des choix et des règles à respecter : [CHOIX-ET-REGLES.md](CHOIX-ET-REGLES.md)
+## Le projet
+Un explorateur passe 121 jours seul dans le désert du Namib, **sans réseau**, épuisé par la chaleur. **Fennec** est une application web mobile (PWA) qui l'assiste **entièrement hors connexion** :
 
-👉 Comment marche l'IA : [COMMENT-MARCHE-L-IA.md](COMMENT-MARCHE-L-IA.md)
-👉 Qui fait quoi : [REPARTITION.md](REPARTITION.md)
-👉 Vous êtes une IA ? Lisez [AGENTS.md](AGENTS.md)
+| Partie | Où dans l'appli | Ce qu'elle fait |
+|---|---|---|
+| **Cockpit + Bracelet Fennec** | `#cockpit` / `#bracelet` | Objet connecté simulé (jumeau numérique) : température corporelle et pouls en direct, courbes, seuils, alertes, vibration, bouton « Simuler un dépassement » |
+| **Check-list & tâches** | `#checklist` | Paquetage selon la sortie, verdict « Départ autorisé » si tout le matériel critique est coché ; tâches de maintenance « En retard » selon l'horloge de mission |
+| **Assistant IA hors ligne** | `#assistant` | Risque de coup de chaleur (régression logistique, 1 Ko), explication, gestion de l'incertitude ; questions/réponses avec sources |
+| **Data Detective** | `#detective` (menu « Vérifier ») | Sources du risque, 3 incohérences rejouables (manquante, impossible, doublon), décision tracée |
+| **Télé-assistance vie** | `#assistance` | Test de vigilance, « Tout va bien ? » automatique, rapports au QG en file d'attente hors ligne |
+
+Défis relevés : Ctrl+Alt+Lab · Frugal AI Challenge · Data Detective · Getlink « Mission sous la Manche » · Le dRAMe de la pénurie.
+
+---
+
+## Installation et exécution
+
+### Dépendances
+**Aucune.** HTML, CSS et JavaScript pur : pas de framework, pas de npm, pas de CDN, pas de serveur applicatif, pas de base de données, pas d'API externe, pas de LLM.
+
+### Option 1 — rien à installer
+Ouvrir https://webinfo.iutmontp.univ-montp2.fr/~eladarissia/fennec/ dans un navigateur récent (Chrome, Safari, Firefox, Edge), sur ordinateur ou téléphone.
+Pour l'installer comme une application :
+- **Android (Chrome)** : menu ⋮ → « Installer l'application » ;
+- **iPhone (Safari)** : bouton Partager → « Sur l'écran d'accueil ».
+
+### Option 2 — en local
+```bash
+git clone https://github.com/biggerdude/nuit-info-2026.git
+cd nuit-info-2026/src
+python3 -m http.server 8000        # n'importe quel serveur de fichiers statiques convient
+```
+Puis ouvrir http://localhost:8000.
+⚠️ Ouvrir `index.html` en double-cliquant (`file://`) ne suffit pas : le navigateur bloque alors le chargement des fichiers JSON et le service worker. Le service worker fonctionne en `https://` ou sur `localhost`.
+
+### Option 3 — Docker
+Voir la section « Docker » plus bas (défi dRAMe).
+
+---
+
+## Tester le fonctionnement hors connexion
+1. Ouvrir l'application **une fois avec internet** et **recharger la page** : le service worker ([`src/sw.js`](src/sw.js)) met toute l'application en cache (≈ 136 Ko).
+2. Couper le réseau : **mode avion** sur téléphone, ou outils de développement (F12) → onglet *Network / Réseau* → « Offline » sur ordinateur.
+3. Recharger la page. L'application s'affiche toujours, la pastille en haut passe à **« ● Hors ligne »** (rouge) et **tout fonctionne** :
+   - le bracelet continue sa simulation ;
+   - l'assistant IA calcule le risque et répond aux questions ;
+   - la check-list et le journal des décisions sont mémorisés (localStorage) ;
+   - les rapports au QG s'accumulent **en file d'attente** (⏳) puis passent à « transmis » (✔) au retour du réseau.
+
+---
+
+## Architecture
+```
+src/
+├── index.html          structure de la page (une seule page, sections ancrées)
+├── style.css           apparence, variables de couleur (mode sombre), gros boutons
+├── app.js              démarrage, chargement des JSON, traduction FR/EN, état du réseau
+├── bracelet.js         jumeau numérique du Bracelet Fennec (simulation + alertes)
+├── checklist.js        check-lists de sortie et tâches de maintenance
+├── ia.js               IA frugale : modèle de risque + assistant questions/réponses
+├── detective.js        contrôle des données (Data Detective)
+├── teleassistance.js   vigilance, « Tout va bien ? », rapports au QG
+├── sw.js               service worker : cache hors ligne
+├── manifest.json       carte d'identité de la PWA (nom, icônes, couleurs)
+├── img/                icônes
+└── JSON/
+    ├── modele-risque.json   poids du modèle d'IA (≈ 1 Ko)
+    └── contenu/             textes FR/EN, seuils, alertes, check-lists, tâches, quiz
+```
+Le contenu (textes, seuils médicaux, check-lists, quiz) est séparé du code dans des fichiers JSON : on peut le modifier sans toucher au JavaScript.
+
+---
+
+## Choix d'ergonomie, d'accessibilité et de gestion du mode dégradé
+*(demandé par le défi Getlink — voir aussi la section « Mode Traversée sous la Manche »)*
+
+**Ergonomie — pour un utilisateur épuisé**
+- Texte de base en 18 px, valeurs importantes en très gros caractères, zones tactiles d'au moins 48 px.
+- Code couleur constant partout : 🟢 normal, 🟠 vigilance, 🔴 danger.
+- Messages d'alerte courts avec une action concrète (« Reste à l'ombre, bois 500 mL »).
+- Une seule page avec un menu d'ancres : on arrive directement sur la bonne partie.
+
+**Accessibilité**
+- Langue de la page déclarée et mise à jour (`lang="fr"` / `"en"`), interface entièrement bilingue FR/EN.
+- Zones qui changent seules annoncées aux lecteurs d'écran (`aria-live`) ; boutons à bascule avec `aria-pressed`.
+- Navigation au clavier possible, contour de focus bien visible.
+- Information jamais transmise par la couleur seule : texte + icône (✔, ✖, ⚠, ▲, ▼).
+- Mise en page adaptée aux petits écrans (testé sur iPhone 13 mini).
+
+**Mode dégradé**
+- **Hors ligne par conception** : tout le calcul se fait dans le téléphone ; le service worker sert l'application depuis le cache.
+- **État du réseau toujours visible** (pastille « En ligne / Hors ligne »).
+- **Rapports au QG en file d'attente** quand le réseau est absent, envoi automatique à son retour.
+- **Données douteuses** : l'IA répond « Incertain » plutôt que d'affirmer ; Data Detective corrige une mesure manquante, impossible ou en double.
+- Si un fichier de contenu manque, l'application continue de fonctionner (les modules sont indépendants).
+
+---
+
+## IA frugale (défi Frugal AI)
+Explication complète et pédagogique : [COMMENT-MARCHE-L-IA.md](COMMENT-MARCHE-L-IA.md). Fiche technique : [`rendus/frugal-ai.md`](rendus/frugal-ai.md).
+- **Modèle** : régression logistique à 4 entrées (température corporelle, pouls, température de l'air, tendance sur 30 min), fichier [`src/JSON/modele-risque.json`](src/JSON/modele-risque.json) de **1 130 octets**.
+- **Assistant** : recherche par mots-clés pondérés (principe TF-IDF) dans les contenus de l'application, réponse avec sa source, « je ne sais pas » si rien ne correspond.
+- **Aucun LLM, aucun serveur, aucune bibliothèque.**
+
+---
+
+## Données personnelles
+Aucune donnée ne quitte le téléphone : pas de compte, pas de traceur, pas de mesure d'audience. Les seules données gardées (cases cochées, langue, décisions, rapports) sont dans le `localStorage` du navigateur et peuvent être effacées depuis les réglages du navigateur. Le QG de la télé-assistance est simulé.
+
+---
+
+## Documents du projet
+- [CHOIX-ET-REGLES.md](CHOIX-ET-REGLES.md) — sujet, défis choisis et règles
+- [COMMENT-MARCHE-L-IA.md](COMMENT-MARCHE-L-IA.md) — l'IA expliquée simplement
+- [`rendus/`](rendus) — textes et documents déposés pour chaque défi
